@@ -1,0 +1,90 @@
+---
+import "../styles/global.css";
+import { images } from "../data/images";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title = `${site.name} — ${site.tagline}`,
+  description = "Short Stax Media: 30 years of AAA game industry expertise, amplified by AI. Home of the podcast Everything's Fine, We're Shipping on Time.",
+  ogImage = "https://i.ytimg.com/vi/XjOXBup2Qdc/maxresdefault.jpg",
+  canonical = site.url + Astro.url.pathname,
+  jsonLd,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img src={images.logo} alt="Short Stax Media logo" width="90" height="58" />
+          <span>SHORT STAX MEDIA</span>
+        </a>
+        <nav class="main" aria-label="Main">
+          <a href="/#services">Services</a>
+          <a href="/#podcast">Podcast</a>
+          <a href="/shorts">Shorts</a>
+          <a href="/#hosts">About Us</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <p><strong>SHORT STAX MEDIA</strong> 🔥</p>
+            <p style="color: var(--muted); max-width: 420px;">{site.tagline}. Thirty years of AAA industry expertise, amplified by AI.</p>
+          </div>
+          <nav aria-label="Footer">
+            <a href="/#services">Services</a>
+            <a href="/#podcast">Podcast</a>
+            <a href="/shorts">Shorts</a>
+            <a href="/#hosts">About Us</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+          <nav aria-label="Listen">
+            <a href={site.youtube}>YouTube</a>
+            <a href={site.spotify}>Spotify</a>
+            <a href={site.apple}>Apple Podcasts</a>
+            <a href={site.amazon}>Amazon Music</a>
+          </nav>
+        </div>
+        <p class="fine">© {new Date().getFullYear()} Short Stax Media. All rights reserved. · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

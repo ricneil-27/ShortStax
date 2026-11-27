@@ -1,0 +1,27 @@
+---
+interface Props {
+  slug: string;
+  order: number;
+  title: string;
+  guest: string;
+  duration: string;
+  youtubeId: string;
+  description: string;
+}
+
+const { slug, order, title, guest, duration, youtubeId, description } = Astro.props;
+const thumb = `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
+const fallback = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+---
+
+<a class="ep-card" href={`/episodes/${slug}/`} data-search={`${title} ${guest}`.toLowerCase()}>
+  <span class="thumb">
+    <img src={thumb} alt={`Thumbnail for ${title}`} loading="lazy" onerror={`this.onerror=null;this.src='${fallback}';`} />
+    <span class="dur">{duration}</span>
+  </span>
+  <span class="body">
+    <span class="num">EPISODE {order}</span>
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </span>
+</a>

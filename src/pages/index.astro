@@ -1,0 +1,230 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EpisodeCard from "../components/EpisodeCard.astro";
+import { getCollection } from "astro:content";
+import { images } from "../data/images";
+import { site, hosts, hero, services, events, pastEngagements, topics } from "../data/site";
+import { shorts, shortThumb, shortUrl } from "../data/shorts";
+
+const episodes = (await getCollection("episodes")).sort((a, b) => a.data.order - b.data.order);
+const featuredShorts = shorts.slice(0, 8);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "PodcastSeries",
+  name: "Everything's Fine, We're Shipping on Time",
+  url: site.url,
+  description: "Conversations with the legends who built the video game industry — hosted by Ric Neil and Gary Gettys.",
+  author: [
+    { "@type": "Person", name: "Ric Neil" },
+    { "@type": "Person", name: "Gary Gettys" },
+  ],
+  inLanguage: "en",
+  webFeed: site.youtube,
+};
+---
+
+<Layout jsonLd={jsonLd}>
+  <!-- 1 · Hero -->
+  <section class="hero">
+    <div class="bg" style={`background-image: url(${images.hero})`}></div>
+    <div class="wrap">
+      <p class="kicker">Short Stax Media · Next-Gen Development Consulting</p>
+      <h1>The future of development isn't humans or AI&hellip; <em>it's humans amplified by AI</em></h1>
+      <p class="sub">{hero.sub}</p>
+      <div class="hero-stats">
+        {hero.stats.map((s) => (
+          <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>
+        ))}
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="#podcast">Watch the podcast</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · AI Readiness -->
+  <section id="services" class="band">
+    <div class="bg" style={`background-image: url(${images.ai})`}></div>
+    <div class="wrap">
+      <p class="kicker">Services · AI Readiness</p>
+      <h2>Eliminate fear &amp; accelerate everything</h2>
+      <p class="lede">We help studios adopt generative AI with confidence — faster pipelines, happier teams, better games.</p>
+      <div class="cards">
+        {services.map((s) => (
+          <div class="card">
+            <span class="tag">{s.title}</span>
+            <h3>{s.headline}</h3>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Process -->
+  <section class="band">
+    <div class="bg" style={`background-image: url(${images.process})`}></div>
+    <div class="wrap">
+      <p class="kicker">Process</p>
+      <h2>AAA experience + indie agility</h2>
+      <p class="lede">Thirty years shipping the biggest games on the planet, applied with the speed and honesty of an indie team.</p>
+    </div>
+  </section>
+
+  <!-- 4 · Culture -->
+  <section class="band">
+    <div class="bg" style={`background-image: url(${images.culture})`}></div>
+    <div class="wrap">
+      <p class="kicker">Culture</p>
+      <h2>The soul of sustainable development</h2>
+      <p class="lede">Burnout prevention, skills training and hybrid org solutions — because teams that ship on time are teams that last.</p>
+    </div>
+  </section>
+
+  <!-- 5 · Podcast -->
+  <section id="podcast" class="band">
+    <div class="bg" style={`background-image: url(${images.podcast})`}></div>
+    <div class="wrap">
+      <p class="kicker">Podcast</p>
+      <h2>Everything's Fine, We're Shipping on Time</h2>
+      <p class="lede">Conversations with the legends who built the video game industry — hosted by Ric Neil and Gary Gettys. {episodes.length} episodes.</p>
+      <p>
+        Listen on
+        <a href={site.youtube}>YouTube</a> ·
+        <a href={site.spotify}>Spotify</a> ·
+        <a href={site.apple}>Apple Podcasts</a> ·
+        <a href={site.amazon}>Amazon Music</a>
+      </p>
+      <div class="searchbar">
+        <input id="ep-search" type="search" placeholder="Search episodes or guests…" aria-label="Search episodes" />
+        <span class="count" id="ep-count">{episodes.length} episodes</span>
+      </div>
+      <div class="ep-grid" id="ep-grid">
+        {episodes.map((ep) => (
+          <EpisodeCard
+            slug={ep.id.replace(/\.md$/, "")}
+            order={ep.data.order}
+            title={ep.data.title}
+            guest={ep.data.guest}
+            duration={ep.data.duration}
+            youtubeId={ep.data.youtubeId}
+            description={ep.data.description}
+          />
+        ))}
+      </div>
+      <p id="ep-none" hidden>No episodes match that search.</p>
+    </div>
+  </section>
+
+  <!-- Shorts preview -->
+  <section id="shorts">
+    <div class="wrap">
+      <p class="kicker">Shorts</p>
+      <h2>Shorts</h2>
+      <p class="lede">Sixty-second cuts from the podcast — the sharpest stories, fastest.</p>
+      <div class="shorts-grid">
+        {featuredShorts.map((s) => (
+          <a class="short-card" href={shortUrl(s.id)} target="_blank" rel="noopener">
+            <span class="thumb"><img src={shortThumb(s.id)} alt={s.title} loading="lazy" /></span>
+            <p>{s.title}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top: 20px;"><a href="/shorts">All {shorts.length} Shorts →</a></p>
+    </div>
+  </section>
+
+  <!-- 6 · Hosts -->
+  <section id="hosts" class="band">
+    <div class="bg" style={`background-image: url(${images.hosts})`}></div>
+    <div class="wrap">
+      <p class="kicker">Hosts</p>
+      <h2>Industry veterans leading team transformation</h2>
+      <p class="lede">60+ years of combined experience. AAA titles shipped. AI, pioneered.</p>
+      <div class="host-grid">
+        {hosts.map((h) => (
+          <div class="host">
+            <img src={images[h.photo]} alt={`Photo of ${h.name}`} loading="lazy" />
+            <h3>{h.name}</h3>
+            <div class="role">{h.role}</div>
+            <div class="spec">{h.spec}</div>
+            <p>{h.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Get In Touch -->
+  <section id="contact" class="band">
+    <div class="bg" style={`background-image: url(${images.contact})`}></div>
+    <div class="wrap">
+      <p class="kicker">Get in touch</p>
+      <h2>Talk to us</h2>
+      <div class="contact-box">
+        <div>
+          <div class="big"><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          <p>Consulting, podcast guests, speaking — start with an email.</p>
+        </div>
+      </div>
+      <div class="channels">
+        <div class="channel"><b>Email</b><span>{site.email}</span></div>
+        <div class="channel"><b>LinkedIn</b><span>Connect with our team</span></div>
+        <div class="channel"><b>YouTube</b><span>Follow our updates</span></div>
+        <div class="channel"><b>Discord</b><span>Join the Everything's Fine Discord server</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Events Calendar + Past Engagements -->
+  <section id="events" class="band">
+    <div class="bg" style={`background-image: url(${images.events})`}></div>
+    <div class="wrap">
+      <p class="kicker">Events calendar</p>
+      <h2>Where to find us</h2>
+      <div class="card" style="max-width: 760px;">
+        <span class="tag">GDC 2026</span>
+        <p>{events.gdc}</p>
+        <p style="margin-top: 12px;"><img src={images.gdc} alt="GDC Festival of Gaming logo" style="max-width: 280px; background: #000; border-radius: 8px; padding: 8px;" loading="lazy" /></p>
+      </div>
+      <h2 style="margin-top: 48px;">Past engagements</h2>
+      <div class="engage-grid">
+        {pastEngagements.map((e) => (
+          <div class="engage">
+            {e.image && <img src={images[e.image]} alt={e.title} loading="lazy" />}
+            <div class="body">
+              <h3>{e.title}</h3>
+              {e.body && <p>{e.body}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+      <h3 style="margin-top: 40px;">What we talk about</h3>
+      <div class="topics">
+        {topics.map((t) => <span>{t}</span>)}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const input = document.getElementById("ep-search");
+  const grid = document.getElementById("ep-grid");
+  const count = document.getElementById("ep-count");
+  const none = document.getElementById("ep-none");
+  const cards = grid ? Array.from(grid.querySelectorAll(".ep-card")) : [];
+  input?.addEventListener("input", () => {
+    const q = (input.value || "").trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const hay = card.getAttribute("data-search") || "";
+      const match = !q || hay.includes(q);
+      card.style.display = match ? "" : "none";
+      if (match) shown++;
+    }
+    if (count) count.textContent = `${shown} of ${cards.length} episodes`;
+    if (none) none.hidden = shown !== 0;
+  });
+</script>
