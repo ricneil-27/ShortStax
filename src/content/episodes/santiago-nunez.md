@@ -3,7 +3,7 @@ title: "EFWSOT with Santiago Nuñez"
 guest: "Santiago Nuñez"
 duration: "01:06:15"
 youtubeId: "mcCt57B95dI"
-order: 26
+order: 27
 description: "Ever wonder how the sausage is actually made behind your favorite AAA games? Santiago Nuñez on EA, Sony, 2K, God of War and Zenimax."
 ---
 

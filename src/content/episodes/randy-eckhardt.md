@@ -3,7 +3,7 @@ title: "EFWSOT with Randy Eckhardt"
 guest: "Randy Eckhardt"
 duration: "01:12:18"
 youtubeId: "A3RwAAW95n4"
-order: 11
+order: 12
 description: "Video game industry veteran and music licensing pioneer Randy Eckhardt — from 90s QA and Red Book Audio to Guitar Hero."
 ---
 

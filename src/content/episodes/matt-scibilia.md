@@ -3,7 +3,7 @@ title: "EFWSOT with Matt Scibilia"
 guest: "Matt Scibilia"
 duration: "01:05:06"
 youtubeId: "pdVzAoR26js"
-order: 16
+order: 17
 description: "40 years of game dev & why AI empowers indie creators — Matt Scibilia on MicroProse, Origin Systems and the indie renaissance."
 ---
 

@@ -3,7 +3,7 @@ title: "EFWSOT with Lyle Hall"
 guest: "Lyle Hall"
 duration: "01:08:21"
 youtubeId: "dDAsFvAympE"
-order: 12
+order: 13
 description: "From 16-bit classics to Aliens: Fireteam Elite 2 with Lyle Hall — faxing bug reports for Sega Genesis games to leading modern co-op shooters."
 ---
 

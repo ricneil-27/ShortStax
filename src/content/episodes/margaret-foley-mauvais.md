@@ -3,7 +3,7 @@ title: "EFWSOT with Margaret Foley Mauvais"
 guest: "Margaret Foley Mauvais"
 duration: "01:11:14"
 youtubeId: "CpwczWlZJiI"
-order: 20
+order: 21
 description: "One of gaming's premiere art directors — her style and influence can still be seen across the gaming ecosystem."
 ---
 

@@ -3,7 +3,7 @@ title: "EFWSOT with Mark Day"
 guest: "Mark Day"
 duration: "01:17:40"
 youtubeId: "TgdmCgIDsuY"
-order: 21
+order: 22
 description: "A joyous, wide-ranging conversation with Mark Day — three decades spanning AAA entertainment, government simulation, and live-service ecosystems."
 ---
 

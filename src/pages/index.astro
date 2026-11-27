@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import EpisodeCard from "../components/EpisodeCard.astro";
 import { getCollection } from "astro:content";
 import { images } from "../data/images";
-import { site, hosts, hero, services, events, pastEngagements, topics } from "../data/site";
+import { site, hosts, hero, services, events, pastEngagements, topics, podcastIntro } from "../data/site";
 import { shorts, shortThumb, shortUrl } from "../data/shorts";
 
 const episodes = (await getCollection("episodes")).sort((a, b) => a.data.order - b.data.order);
@@ -27,81 +27,95 @@ const jsonLd = {
 <Layout jsonLd={jsonLd}>
   <!-- 1 · Hero -->
   <section class="hero">
-    <div class="bg" style={`background-image: url(${images.hero})`}></div>
     <div class="wrap">
-      <p class="kicker">Short Stax Media · Next-Gen Development Consulting</p>
-      <h1>The future of development isn't humans or AI&hellip; <em>it's humans amplified by AI</em></h1>
-      <p class="sub">{hero.sub}</p>
-      <div class="hero-stats">
-        {hero.stats.map((s) => (
-          <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>
-        ))}
+      <div class="hero-card">
+        <h1>The future of development isn't<br />humans <u>or</u> AI&hellip;<br />it's humans <u>amplified</u> by AI</h1>
+        <img src={images.hero} alt="Pixel-art control room: the Short Stax Media team shipping games" loading="eager" />
       </div>
-      <div class="cta-row">
-        <a class="btn" href="#podcast">Watch the podcast</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
-      </div>
+      <p class="mono center">DIAGNOSTIC_CONSOLE&nbsp;&nbsp;SYSTEM_TIME: [FUTURE_TIME]&nbsp;&nbsp;USER_NAME: STM_CONSULTANT</p>
     </div>
   </section>
 
-  <!-- 2 · AI Readiness -->
-  <section id="services" class="band">
-    <div class="bg" style={`background-image: url(${images.ai})`}></div>
+  <!-- 2 · Services intro -->
+  <section id="services">
     <div class="wrap">
-      <p class="kicker">Services · AI Readiness</p>
-      <h2>Eliminate fear &amp; accelerate everything</h2>
-      <p class="lede">We help studios adopt generative AI with confidence — faster pipelines, happier teams, better games.</p>
+      <p class="mono">// CONSULTING_MODULES</p>
+      <h2>Next-Gen Development Consulting</h2>
+      <p class="lede">{hero.sub}</p>
       <div class="cards">
         {services.map((s) => (
-          <div class="card">
-            <span class="tag">{s.title}</span>
-            <h3>{s.headline}</h3>
-            <p>{s.body}</p>
+          <div class="card service-card">
+            <img src={images[s.image]} alt="" loading="lazy" />
+            <div class="card-body">
+              <h3>{s.cardTitle}</h3>
+              <p>{s.cardBody}</p>
+              <p class="mono metric">{s.metric}</p>
+            </div>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 3 · Process -->
-  <section class="band">
-    <div class="bg" style={`background-image: url(${images.process})`}></div>
-    <div class="wrap">
-      <p class="kicker">Process</p>
-      <h2>AAA experience + indie agility</h2>
-      <p class="lede">Thirty years shipping the biggest games on the planet, applied with the speed and honesty of an indie team.</p>
-    </div>
-  </section>
-
-  <!-- 4 · Culture -->
-  <section class="band">
-    <div class="bg" style={`background-image: url(${images.culture})`}></div>
-    <div class="wrap">
-      <p class="kicker">Culture</p>
-      <h2>The soul of sustainable development</h2>
-      <p class="lede">Burnout prevention, skills training and hybrid org solutions — because teams that ship on time are teams that last.</p>
-    </div>
-  </section>
-
-  <!-- 5 · Podcast -->
-  <section id="podcast" class="band">
-    <div class="bg" style={`background-image: url(${images.podcast})`}></div>
-    <div class="wrap">
-      <p class="kicker">Podcast</p>
-      <h2>Everything's Fine, We're Shipping on Time</h2>
-      <p class="lede">Conversations with the legends who built the video game industry — hosted by Ric Neil and Gary Gettys. {episodes.length} episodes.</p>
-      <p>
-        Listen on
-        <a href={site.youtube}>YouTube</a> ·
-        <a href={site.spotify}>Spotify</a> ·
-        <a href={site.apple}>Apple Podcasts</a> ·
-        <a href={site.amazon}>Amazon Music</a>
-      </p>
-      <div class="searchbar">
-        <input id="ep-search" type="search" placeholder="Search episodes or guests…" aria-label="Search episodes" />
-        <span class="count" id="ep-count">{episodes.length} episodes</span>
+  <!-- 3 · Service detail sections -->
+  {services.map((s) => (
+    <section class="service-detail">
+      <div class="wrap">
+        <h2>{s.title}:<br />{s.detailHeading}</h2>
+        <div class="detail-grid">
+          <div>
+            <p class="mono">// INTEL_BRIEF</p>
+            {s.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <div>
+            <p class="mono">// SELECT_LOADOUT</p>
+            <div class="loadout">
+              {s.loadout.map((item) => <span class="pill">[ {item} ]</span>)}
+            </div>
+          </div>
+        </div>
+        <p class="mono module-foot">SERVICES_MODULE: CONSULTING_V2.4&nbsp;&nbsp;PIPELINE_STATUS: ACTIVE</p>
       </div>
-      <div class="ep-grid" id="ep-grid">
+    </section>
+  ))}
+
+  <!-- 4 · Podcast -->
+  <section id="podcast">
+    <div class="wrap">
+      <p class="mono">MEDIA_MODULE: UPLINK_V3.0&nbsp;&nbsp;SIGNAL: ACQUIRED</p>
+      <h2>Everything's Fine, We're Shipping on Time</h2>
+      <p class="subhead">with Ric and Gary</p>
+      <p class="lede">{podcastIntro}</p>
+      <p>Watch/Listen on your favorite service:</p>
+      <div class="service-pills">
+        <a class="pill" href={site.spotify} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954" /><path d="M6.5 9.8c3.8-1.1 7.6-.9 10.4.7M7 13.2c3.2-.9 6.4-.7 9.2.6M7.5 16.3c2.7-.7 5.3-.5 7.6.6" stroke="#111" stroke-width="1.7" fill="none" stroke-linecap="round" /></svg>
+          Spotify
+        </a>
+        <a class="pill" href={site.youtube} target="_blank" rel="noopener">
+          <svg viewBox="0 0 28 20" width="21" height="15" aria-hidden="true"><rect width="28" height="20" rx="4" fill="#ff0000" /><path d="M11 5.5v9l8-4.5z" fill="#fff" /></svg>
+          YouTube
+        </a>
+        <a class="pill" href={site.amazon} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 14" width="18" height="11" aria-hidden="true"><path d="M2 3 Q12 13 22 3" stroke="#ff9900" stroke-width="2" fill="none" /><path d="M20 2.5l3.5.8-2.4 2.4z" fill="#ff9900" /></svg>
+          Amazon
+        </a>
+        <a class="pill" href={site.apple} target="_blank" rel="noopener">
+          <span class="apple-note" aria-hidden="true">♪</span>
+          Apple
+        </a>
+      </div>
+
+      <div class="topics-block">
+        <p class="mono">// FEATURED_INTEL</p>
+        <h3>Engaging Topics</h3>
+        <ul>
+          {topics.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+
+      <p class="mono">// EPISODE_FEED — LATEST_TRANSMISSIONS</p>
+      <div class="ep-list">
         {episodes.map((ep) => (
           <EpisodeCard
             slug={ep.id.replace(/\.md$/, "")}
@@ -114,7 +128,6 @@ const jsonLd = {
           />
         ))}
       </div>
-      <p id="ep-none" hidden>No episodes match that search.</p>
     </div>
   </section>
 
@@ -136,60 +149,62 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- 6 · Hosts -->
-  <section id="hosts" class="band">
-    <div class="bg" style={`background-image: url(${images.hosts})`}></div>
+  <!-- 5 · Hosts -->
+  <section id="hosts">
     <div class="wrap">
-      <p class="kicker">Hosts</p>
-      <h2>Industry veterans leading team transformation</h2>
-      <p class="lede">60+ years of combined experience. AAA titles shipped. AI, pioneered.</p>
+      <p class="mono">ROSTER_MODULE: TEAM_SELECT_V1.0&nbsp;&nbsp;PLAYERS_LOADED: 3/3</p>
+      <p class="mono">// PLAYER_SELECT</p>
+      <h2>Industry Veterans Leading Team Transformation</h2>
+      <p class="mono">EXPERIENCE_TOTAL: 60+ YRS&nbsp;&nbsp;//&nbsp;&nbsp;TITLES_SHIPPED: AAA&nbsp;&nbsp;//&nbsp;&nbsp;AI_STATUS: PIONEERING</p>
       <div class="host-grid">
         {hosts.map((h) => (
           <div class="host">
             <img src={images[h.photo]} alt={`Photo of ${h.name}`} loading="lazy" />
-            <h3>{h.name}</h3>
-            <div class="role">{h.role}</div>
-            <div class="spec">{h.spec}</div>
-            <p>{h.bio}</p>
+            <div class="host-body">
+              <p class="mono">[ {h.player} ]</p>
+              <h3>{h.name}</h3>
+              <p class="mono class-line">CLASS: {h.classLine} // SPEC: {h.spec}</p>
+              <p>{h.bio}</p>
+            </div>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 7 · Get In Touch -->
-  <section id="contact" class="band">
-    <div class="bg" style={`background-image: url(${images.contact})`}></div>
+  <!-- 6 · Get In Touch -->
+  <section id="contact" class="contact-section">
+    <div class="bg" style={`background-image: url(${images.podcast})`}></div>
     <div class="wrap">
-      <p class="kicker">Get in touch</p>
-      <h2>Talk to us</h2>
-      <div class="contact-box">
-        <div>
-          <div class="big"><a href={`mailto:${site.email}`}>{site.email}</a></div>
-          <p>Consulting, podcast guests, speaking — start with an email.</p>
+      <p class="mono">COMMS_MODULE: UPLINK_V1.0&nbsp;&nbsp;CONNECTION: ESTABLISHING...</p>
+      <h2>Get In Touch</h2>
+      <p class="lede">Ready to transform your dev team? Let's talk about how we can help.</p>
+      <p class="mono">// SELECT_CHANNEL</p>
+      <div class="contact-row">
+        <span class="envelope" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#f2f2f8" stroke-width="1.8" /><path d="M3 6l9 7 9-7" fill="none" stroke="#f2f2f8" stroke-width="1.8" /></svg>
+        </span>
+        <div class="channel-pills">
+          <a class="pill" href={`mailto:${site.email}`}>[ CHANNEL: EMAIL ] {site.email}</a>
+          <span class="pill">[ CHANNEL: LINKEDIN ] Connect with our team</span>
+          <a class="pill" href={site.youtube} target="_blank" rel="noopener">[ CHANNEL: YOUTUBE ] Follow our updates</a>
+          <span class="pill">[ CHANNEL: DISCORD ] Join the Everything's Fine Discord Server!</span>
         </div>
       </div>
-      <div class="channels">
-        <div class="channel"><b>Email</b><span>{site.email}</span></div>
-        <div class="channel"><b>LinkedIn</b><span>Connect with our team</span></div>
-        <div class="channel"><b>YouTube</b><span>Follow our updates</span></div>
-        <div class="channel"><b>Discord</b><span>Join the Everything's Fine Discord server</span></div>
-      </div>
+      <p class="mono module-foot">ALL_CHANNELS: OPEN&nbsp;&nbsp;//&nbsp;&nbsp;RESPONSE_TIME: RAPID</p>
     </div>
   </section>
 
-  <!-- 8 · Events Calendar + Past Engagements -->
-  <section id="events" class="band">
-    <div class="bg" style={`background-image: url(${images.events})`}></div>
+  <!-- 7 · Events Calendar + Past Engagements -->
+  <section id="events">
     <div class="wrap">
-      <p class="kicker">Events calendar</p>
-      <h2>Where to find us</h2>
-      <div class="card" style="max-width: 760px;">
-        <span class="tag">GDC 2026</span>
-        <p>{events.gdc}</p>
-        <p style="margin-top: 12px;"><img src={images.gdc} alt="GDC Festival of Gaming logo" style="max-width: 280px; background: #000; border-radius: 8px; padding: 8px;" loading="lazy" /></p>
-      </div>
-      <h2 style="margin-top: 48px;">Past engagements</h2>
+      <p class="mono">EVENT_MODULE: CALENDAR_SYNC_V2.0&nbsp;&nbsp;EVENTS_LOADED: ACTIVE</p>
+      <h2>Events Calendar</h2>
+      <p class="mono">// SCHEDULED_DEPLOYMENTS</p>
+      <p><span class="pill">[ GDC 2026 ]</span></p>
+      <p class="lede">{events.gdc}</p>
+      <p class="mono">// MISSION_ARCHIVE — COMPLETED_ENGAGEMENTS</p>
+      <h2>Past Engagements</h2>
       <div class="engage-grid">
         {pastEngagements.map((e) => (
           <div class="engage">
@@ -201,30 +216,6 @@ const jsonLd = {
           </div>
         ))}
       </div>
-      <h3 style="margin-top: 40px;">What we talk about</h3>
-      <div class="topics">
-        {topics.map((t) => <span>{t}</span>)}
-      </div>
     </div>
   </section>
 </Layout>
-
-<script>
-  const input = document.getElementById("ep-search");
-  const grid = document.getElementById("ep-grid");
-  const count = document.getElementById("ep-count");
-  const none = document.getElementById("ep-none");
-  const cards = grid ? Array.from(grid.querySelectorAll(".ep-card")) : [];
-  input?.addEventListener("input", () => {
-    const q = (input.value || "").trim().toLowerCase();
-    let shown = 0;
-    for (const card of cards) {
-      const hay = card.getAttribute("data-search") || "";
-      const match = !q || hay.includes(q);
-      card.style.display = match ? "" : "none";
-      if (match) shown++;
-    }
-    if (count) count.textContent = `${shown} of ${cards.length} episodes`;
-    if (none) none.hidden = shown !== 0;
-  });
-</script>

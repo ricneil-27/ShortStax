@@ -3,7 +3,7 @@ title: "EFWSOT with Dan Wasson"
 guest: "Dan Wasson"
 duration: "01:26:11"
 youtubeId: "h_wJ4Ssql8g"
-order: 25
+order: 26
 description: "Who created the rule that Darth Vader doesn't run? Dan Wasson on Star Wars, LOTR, EA Sports, World of Tanks and more."
 ---
 

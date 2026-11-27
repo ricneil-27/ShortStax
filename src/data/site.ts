@@ -13,33 +13,37 @@ export const site = {
 
 export interface Host {
   name: string;
-  role: string;
+  player: string;
+  classLine: string;
   spec: string;
   bio: string;
   photo: "hostRic" | "hostGary" | "hostLexi";
 }
 
-// Host bios as on the live site. Photo mapping is inferred from PDF
+// Host copy as on the live site. Photo mapping is inferred from PDF
 // extraction order only and is UNVERIFIED — confirm with Ric before cutover.
 export const hosts: Host[] = [
   {
     name: "Ric Neil",
-    role: "Founder",
-    spec: "AAA Production",
+    player: "PLAYER_01 — SELECTED",
+    classLine: "FOUNDER",
+    spec: "AAA_PRODUCTION",
     bio: "Industry luminary with 30+ years of AAA production excellence spanning Madden NFL, Amazon Games, and EA. Ric pioneered early AI implementations in sports gaming and now leads the charge in generative AI adoption for modern studios.",
     photo: "hostRic",
   },
   {
     name: "Gary Gettys",
-    role: "Founder & Emmy Winner",
-    spec: "Creative Ops",
+    player: "PLAYER_02 — SELECTED",
+    classLine: "FOUNDER & EMMY WINNER",
+    spec: "CREATIVE_OPS",
     bio: "From CS & Testing, Product Marketing & Branding, to Production and Operations, Gary leverages cross-functional expertise to ensure successful worldwide launches. Also an avid AI music, art and video content creator.",
     photo: "hostGary",
   },
   {
     name: "Lexi Aleksich",
-    role: "Founder",
-    spec: "Operations & AI",
+    player: "PLAYER_03 — SELECTED",
+    classLine: "FOUNDER",
+    spec: "OPERATIONS_AI",
     bio: "Talent manager and operations expert who leverages AI-powered systems to keep complex productions on track. Lexi ensures Short Stax Media practices what we preach, using intelligent automation for scheduling, communication, and resource optimization.",
     photo: "hostLexi",
   },
@@ -47,34 +51,72 @@ export const hosts: Host[] = [
 
 export const hero = {
   headline: "The future of development isn't humans or AI... it's humans amplified by AI",
-  sub: "Next-Gen Development Consulting — Bridging 30 years of AAA industry expertise with AI velocity, Short Stax Media transforms how studios work.",
-  stats: [
-    { label: "Amplify: AI Readiness", value: "2.1x velocity boost" },
-    { label: "Optimize: Processes", value: "Efficiency up 45%" },
-    { label: "Transform: Culture", value: "Health index: green" },
-  ],
+  sub: "Bridging 30 years of AAA industry expertise with AI velocity, Short Stax Media transforms how studios ship games by combining battle-tested production wisdom with cutting-edge artificial intelligence implementation.",
 };
 
-export const services = [
+export interface Service {
+  title: string;
+  cardTitle: string;
+  cardBody: string;
+  metric: string;
+  image: "ai" | "process" | "culture";
+  detailHeading: string;
+  paragraphs: string[];
+  loadout: string[];
+}
+
+// Service copy as on the live site (verified against the Gamma PDF backup,
+// Nov 27, 2026). "OPTMIZATION" is spelled as shown on the live site.
+export const services: Service[] = [
   {
     title: "AI Readiness",
-    headline: "Eliminate Fear & Accelerate Everything",
-    body: "GenAI for asset creation, animation, rigging, narrative and audio — with tools like Luma, Meshy, Maximo, Scenario and ElevenLabs.",
+    cardTitle: "Amplify: AI Readiness",
+    cardBody: "AI-powered workflows that accelerate time-to-market",
+    metric: "VELOCITY_BOOST: 2.1X",
+    image: "ai",
+    detailHeading: "Eliminate Fear & Accelerate Everything",
+    paragraphs: [
+      "Game development has evolved. Integrate AI tools into your workflow to expand creativity, reduce variability and accelerate time-to-market.",
+      "GenAI integration for Asset Creation, Animation, Rigging, Narrative and Audio. Automated suites for Testing, QA and Live Ops. Agent assisted Marketing and Monetization.",
+      "Our interactive sessions teach teams how to integrate tools like Luma, Meshy, Maximo, Scenario, ElevenLabs, Modi.ai, a1qa, Meagle, Midjourney, Claude, ChatGPT, Gemini and more.",
+    ],
+    loadout: ["AI READINESS", "TOOLS & PIPELINES", "WORKSHOPS"],
   },
   {
     title: "Process",
-    headline: "AAA Experience + Indie Agility",
-    body: "Our 'Wow-F@#! Scale' process analyzes and optimizes FTUEs and core loops, with early Discord integration to keep players in the loop.",
+    cardTitle: "Optimize: Processes",
+    cardBody: "AI-assisted project tracking, production pipelines, testing and review. Early Discord integration",
+    metric: "EFFICIENCY_METRIC: ↑45%",
+    image: "process",
+    detailHeading: "AAA Experience + Indie Agility",
+    paragraphs: [
+      "Our team has shipped hundreds of millions of dollars in game revenue, managed thousands of developers, and now pioneers the integration of AI across every dimension of game production.",
+      "We utilize tools like the 'Wow-F@#! Scale' process to analyze and optimize FTUEs and core loops.",
+      "Learn how early Discord integration is changing how teams interact with players, building better UX and community from day one.",
+    ],
+    loadout: ["AI ASSISTED SPRINTS", "FTUE & CORE LOOP OPTMIZATION", "DISCORD INTEGRATION"],
   },
   {
     title: "Culture",
-    headline: "The Soul of Sustainable Development",
-    body: "Burnout prevention, skills training and hybrid org solutions — because teams that ship on time are teams that last.",
+    cardTitle: "Transform: Culture",
+    cardBody: "GenAI tool training, team building and burnout prevention",
+    metric: "HEALTH_INDEX: GREEN",
+    image: "culture",
+    detailHeading: "The Soul of Sustainable Development",
+    paragraphs: [
+      "Team health is a critical component of business strategy. Mitigate financial and schedule risk, increase employee retention and maximize execution velocity.",
+      "We establish or reset team cultures, break down barriers to AI adoption, optimize staffing plans and put the FUN into highly FUNctional teams.",
+      "Small to large, in-house or remote, hybrid, outsource…we develop tailor-made staffing strategies to fit your needs.",
+    ],
+    loadout: ["BURNOUT PREVENTION", "SKILLS TRAINING", "HYBRID ORG SOLUTIONS"],
   },
 ];
 
+export const podcastIntro =
+  "The podcast where 30 years of AAA wisdom meets AI innovation. Hear the unfiltered stories behind your favorite games from the creators who built them. And learn how they're implementing AI solutions into their current workflows.";
+
 export const events = {
-  gdc: "GDC 2026 — We launched our Development Consulting Services and the Everything's Fine, We're Shipping on Time podcast. Schedule time now to discuss how Short Stax Media can help accelerate your company and your product.",
+  gdc: "We're launched our Development Consulting Services and Everything's Fine We're Shipping on Time Podcast. Schedule time now to discuss how Short Stax Media can help accelerate your company, your projects and your teams.",
 };
 
 export const pastEngagements = [
@@ -84,24 +126,27 @@ export const pastEngagements = [
     image: "madden" as const,
   },
   {
-    title: "Boss Rush 2024",
-    body: "",
-    image: "bossrush" as const,
-  },
-  {
     title: "BEAMABLE with Jon Radoff",
-    body: "",
+    body: "Building the Future: Ric Neil on Games, GenAI… Ric Neil's career spans some of the most iconic studios in the industry — Electronic Arts, Konami, and more.",
     image: null,
   },
   {
+    title: "Boss Rush 2024",
+    body: "Boss Rush — Weekly Game Industry News.",
+    image: "bossrush" as const,
+  },
+  {
     title: "Noctua Interactive",
-    body: "",
+    body: "Meet Noctua Interactive and their game-changer. See the origin story of Noctua Interactive, changing computer gaming production with all new players.",
     image: null,
   },
 ];
 
+// Engaging Topics as on the live site (bulleted list in the podcast section).
 export const topics = [
-  "The Sims", "LOTR", "Star Wars", "EA SPORTS", "Madden", "CityVille",
-  "World of Tanks", "Tiger Woods", "AI workflows", "Founder, Insider and Origin stories",
-  "Career advice", "Tales from the roots of the industry to today",
+  "AAA titles — The Sims, LOTR, Star Wars, EA SPORTS, Madden, CityVille, World of Tanks, Tiger Woods and more",
+  "AI workflows",
+  "Founder, Insider and Origin stories",
+  "Career advice for up-and-coming creators",
+  "Tales from the roots of the industry to today",
 ];

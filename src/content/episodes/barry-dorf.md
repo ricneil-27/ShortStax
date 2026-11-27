@@ -3,7 +3,7 @@ title: "EFWSOT with Barry Dorf"
 guest: "Barry Dorf"
 duration: "01:12:07"
 youtubeId: "oXx633P-dTM"
-order: 7
+order: 8
 description: "John Madden called him a nerd! Barry Dorf on the early days of EA Sports."
 ---
 

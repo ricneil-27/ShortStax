@@ -3,7 +3,7 @@ title: "EFWSOT with Ernest Adams"
 guest: "Ernest Adams"
 duration: "01:27:09"
 youtubeId: "irH-8KFPpEE"
-order: 9
+order: 10
 description: "Ever wonder how the Game Developers Conference started, or what it was like recording John Madden for the original EA Sports games?"
 ---
 

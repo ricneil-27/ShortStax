@@ -3,7 +3,7 @@ title: "EFWSOT with Adam Bellin: Part 2 Tiger and South Park"
 guest: "Adam Bellin"
 duration: "49:35"
 youtubeId: "_AFip-Ep8jg"
-order: 29
+order: 30
 description: "How does one of the most famous web videos of all time accidently end up shipping on one of the biggest sports videogame launches of all time?"
 ---
 

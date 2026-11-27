@@ -3,7 +3,7 @@ title: "EFWSOT with Ben Cammarano"
 guest: "Ben Cammarano"
 duration: "01:12:37"
 youtubeId: "yV0FGFB3TW0"
-order: 23
+order: 24
 description: "How do you navigate 30 years of massive shifts in video games — from 90s SGI render farms to modern AI workflows?"
 ---
 

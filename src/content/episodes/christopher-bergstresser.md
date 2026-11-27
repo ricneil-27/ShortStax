@@ -3,7 +3,7 @@ title: "EFWSOT with Christopher Bergstresser"
 guest: "Christopher Bergstresser"
 duration: "01:12:41"
 youtubeId: "0bAA2W9XHr0"
-order: 8
+order: 9
 description: "A rare executive-level perspective on the evolution of interactive entertainment, from Sega and EA to Konami and beyond."
 ---
 

@@ -3,7 +3,7 @@ title: "EFWSOT with Jake Neri"
 guest: "Jake Neri"
 duration: "01:11:24"
 youtubeId: "MhIrkqPDsbM"
-order: 15
+order: 16
 description: "Community building, AI, career advice and so much more — Jake Neri on EA, LucasArts, Konami and Wargaming."
 ---
 

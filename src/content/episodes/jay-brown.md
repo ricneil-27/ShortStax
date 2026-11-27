@@ -3,7 +3,7 @@ title: "EFWSOT with Jay Brown"
 guest: "Jay Brown"
 duration: "59:44"
 youtubeId: "fmU3CFIDKlA"
-order: 22
+order: 23
 description: "From Commodore 64 to AI coding — Jay Brown's journey from programming in Mississippi to leading engineering teams at Konami, Glu and Other Side."
 ---
 

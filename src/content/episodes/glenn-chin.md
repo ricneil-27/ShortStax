@@ -3,7 +3,7 @@ title: "EFWSOT with Glenn Chin"
 guest: "Glenn Chin"
 duration: "01:09:54"
 youtubeId: "PxOslp9C31I"
-order: 10
+order: 11
 description: "The legend behind the mantra: Glenn Chin on EA Sports, Nike & gaming history — and where our podcast name actually comes from."
 ---
 

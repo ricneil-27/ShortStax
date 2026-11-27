@@ -3,7 +3,7 @@ title: "EFWSOT with David Dempsey"
 guest: "David Dempsey"
 duration: "01:04:33"
 youtubeId: "x7_3nvhR0T8"
-order: 17
+order: 18
 description: "The origin of EA Sports: Super Bowl stunts, pro athletes & PR hustle with David Dempsey."
 ---
 

@@ -33,6 +33,9 @@ OUT = "/home/hatch/workspace/shortstax-website/site/src/data/images.ts"
 # name -> (source file, max width, webp quality)
 MAP = {
     "hero":     ("img-001.png", 1200, 68),
+    # heroBg is the same control-room art at lower resolution, used only as
+    # the fixed page background (inlined on every page, so keep it small).
+    "heroBg":   ("img-001.png", 800, 55),
     "ai":       ("img-003.png", 1200, 68),
     "process":  ("img-004.png", 1200, 68),
     "culture":  ("img-005.png", 1200, 68),
@@ -47,6 +50,10 @@ MAP = {
     "hostRic":  ("img-095.png", 600, 75),
     "hostGary": ("img-096.png", 600, 75),
     "hostLexi": ("img-097.png", 600, 75),
+    # 4th tuple element = crop box (left, upper, right, lower) applied first.
+    # logoS is the gradient S square alone, cropped out of the img-099 lockup
+    # (S mark + wordmark) so the header matches the live site: S mark only.
+    "logoS":    ("img-099.png", 400, 80, (240, 0, 656, 334)),
 }
 
 lines = [
@@ -61,8 +68,12 @@ lines = [
     "export const images = {",
 ]
 total = 0
-for name, (src, maxw, q) in MAP.items():
+for name, spec in MAP.items():
+    src, maxw, q = spec[0], spec[1], spec[2]
+    crop = spec[3] if len(spec) > 3 else None
     im = Image.open(os.path.join(SRC, src)).convert("RGB")
+    if crop:
+        im = im.crop(crop)
     if im.width > maxw:
         im = im.resize((maxw, int(im.height * maxw / im.width)), Image.LANCZOS)
     buf = io.BytesIO()

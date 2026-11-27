@@ -3,7 +3,7 @@ title: "EFWSOT with Adam Bellin: Part 1 Origin Story"
 guest: "Adam Bellin"
 duration: "01:00:34"
 youtubeId: "ddmSlcpOjEs"
-order: 28
+order: 29
 description: "Adam is a true OG engineer, team leader and manager who played a significant role in gaming's origins and massive growth."
 ---
 

@@ -3,7 +3,7 @@ title: "EFWSOT with Andrea Benavides"
 guest: "Andrea Benavides"
 duration: "01:03:29"
 youtubeId: "uJ1PusM9OP4"
-order: 18
+order: 19
 description: "The art of game production: empathy, chaos, & delivering on deadline with Andrea Benavides."
 ---
 

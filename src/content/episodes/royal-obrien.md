@@ -3,7 +3,7 @@ title: "EFWSOT with Royal O'Brien"
 guest: "Royal O'Brien"
 duration: "01:09:01"
 youtubeId: "6yFisdJU9-o"
-order: 14
+order: 15
 description: "From TRS-80 to AI engines: inside the evolution of game tech with Royal O'Brien, founder of Expanxia."
 ---
 

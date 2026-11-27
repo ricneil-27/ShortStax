@@ -3,7 +3,7 @@ title: "EFWSOT with Marjorie Martin"
 guest: "Marjorie Martin"
 duration: "01:06:42"
 youtubeId: "OaATTpSiFts"
-order: 13
+order: 14
 description: "The secret sauce of EA's culture: Marjorie Martin on the early days of gaming — one of EA's first 25 employees."
 ---
 

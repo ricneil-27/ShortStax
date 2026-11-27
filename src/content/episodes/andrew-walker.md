@@ -3,7 +3,7 @@ title: "EFWSOT with Andrew Walker"
 guest: "Andrew Walker"
 duration: "01:05:18"
 youtubeId: "BWUssq3A3dM"
-order: 27
+order: 28
 description: "Andrew is a storied Business Development leader in the gaming industry — from early game publishing to Gameye, embracing AI along the way."
 ---
 
