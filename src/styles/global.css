@@ -252,14 +252,6 @@ nav.main a:hover { background: var(--panel2); color: var(--yellow); }
 .topics-block ul { margin: 0; padding-left: 20px; color: var(--muted); }
 .topics-block li { margin-bottom: 4px; }
 
-/* shorts */
-.shorts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-.short-card { text-decoration: none; color: var(--text); }
-.short-card .thumb { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); }
-.short-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.short-card:hover .thumb { border-color: var(--yellow); }
-.short-card p { font-size: 0.9rem; margin: 8px 2px 0; line-height: 1.4; }
-
 /* hosts — tall left-aligned cards, rectangular photo top, teal outline */
 .host-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
 .host {
