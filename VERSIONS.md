@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v10 — Nov 29, 2026 (current live version)
+## v11 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `5feb1c089625573536d7892eff45a0248702ffba`
+- Cloudflare deployment: `f973cda5a1e141858ab6240c07cb6e11`
+- Engaging Topics box made smaller and moved beside the season summary (two-column `.season-row`, stacks on mobile); "Read Gary's Season 1 wrap post" link removed from the wrap block (wrap text and the Season 1 Guests video link kept).
+
+## v10 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `6ac4eb2914a4fe6557cce4c07659d34063b32b58`
 - Cloudflare deployment (version #9): `9846e5d1-71bc-4001-afc5-7c5d399d7887`
