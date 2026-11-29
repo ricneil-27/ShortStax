@@ -192,13 +192,14 @@ const jsonLd = {
       <h2>Past Engagements</h2>
       <div class="engage-grid">
         {pastEngagements.map((e) => (
-          <div class="engage">
+          <a class="engage" href={e.link} target="_blank" rel="noopener">
             {e.image && <img src={images[e.image]} alt={e.title} loading="lazy" />}
             <div class="body">
               <h3>{e.title}</h3>
               {e.body && <p>{e.body}</p>}
+              <p class="mono engage-link">{e.linkLabel} &rarr;</p>
             </div>
-          </div>
+          </a>
         ))}
       </div>
     </div>
