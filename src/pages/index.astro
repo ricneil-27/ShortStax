@@ -34,57 +34,22 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- 2 · Services intro -->
-  <section id="services">
-    <div class="wrap">
-      <p class="mono">// CONSULTING_MODULES</p>
-      <h2>Next-Gen Development Consulting</h2>
-      <p class="lede">{hero.sub}</p>
-      <div class="cards">
-        {services.map((s) => (
-          <div class="card service-card">
-            <img src={images[s.image]} alt="" loading="lazy" />
-            <div class="card-body">
-              <h3>{s.cardTitle}</h3>
-              <p>{s.cardBody}</p>
-              <p class="mono metric">{s.metric}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <video class="landing-video" src={images.landingVideo} autoplay muted loop playsinline aria-label="Short Stax Media landing video"></video>
-    </div>
-  </section>
-
-  <!-- 3 · Service detail sections -->
-  {services.map((s) => (
-    <section class="service-detail">
-      <div class="wrap">
-        <h2>{s.title}:<br />{s.detailHeading}</h2>
-        <div class="detail-grid">
-          <div>
-            <p class="mono">// INTEL_BRIEF</p>
-            {s.paragraphs.map((p) => <p>{p}</p>)}
-          </div>
-          <div>
-            <p class="mono">// SELECT_LOADOUT</p>
-            <div class="loadout">
-              {s.loadout.map((item) => <span class="pill">[ {item} ]</span>)}
-            </div>
-          </div>
-        </div>
-        <p class="mono module-foot">SERVICES_MODULE: CONSULTING_V2.4&nbsp;&nbsp;PIPELINE_STATUS: ACTIVE</p>
-      </div>
-    </section>
-  ))}
-
-  <!-- 4 · Podcast -->
+  <!-- 2 · Podcast — Season One -->
   <section id="podcast">
     <div class="wrap">
       <p class="mono">MEDIA_MODULE: UPLINK_V3.0&nbsp;&nbsp;SIGNAL: ACQUIRED</p>
+      <p class="mono">SEASON_ONE: COMPLETE&nbsp;&nbsp;//&nbsp;&nbsp;EPISODES: 30</p>
       <h2>Everything's Fine, We're Shipping on Time</h2>
-      <p class="subhead">with Ric and Gary</p>
+      <p class="subhead">Season One — with Ric and Gary</p>
       <p class="lede">{podcastIntro}</p>
+      <div class="wrap-block">
+        <p class="mono">// SEASON_ONE_WRAP</p>
+        <p>Season 1 of &ldquo;Everything&rsquo;s Fine, We&rsquo;re Shipping on Time&rdquo; is officially a wrap. Thank you to Gary and the 29 incredible industry veterans and leaders who sat down with us this season to share their stories, lessons, and candor &mdash; thank you for your time and trust. Who should we have on the mic for Season 2? Drop a name in the comments.</p>
+        <div class="service-pills">
+          <a class="pill" href="https://www.youtube.com/watch?v=6sQ-3XXV9ps" target="_blank" rel="noopener">Thank You to our Amazing Season 1 Guests!</a>
+          <a class="pill" href="https://lnkd.in/gNRJmxdi" target="_blank" rel="noopener">Read Gary&rsquo;s Season 1 wrap post</a>
+        </div>
+      </div>
       <p>Watch/Listen on your favorite service:</p>
       <div class="service-pills">
         <a class="pill" href={site.spotify} target="_blank" rel="noopener">
@@ -129,6 +94,51 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <!-- 3 · Services intro -->
+  <section id="services">
+    <div class="wrap">
+      <p class="mono">// CONSULTING_MODULES</p>
+      <h2>Next-Gen Development Consulting</h2>
+      <p class="lede">{hero.sub}</p>
+      <div class="cards">
+        {services.map((s) => (
+          <div class="card service-card">
+            <img src={images[s.image]} alt="" loading="lazy" />
+            <div class="card-body">
+              <h3>{s.cardTitle}</h3>
+              <p>{s.cardBody}</p>
+              <p class="mono metric">{s.metric}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <video class="landing-video" src={images.landingVideo} autoplay muted loop playsinline aria-label="Short Stax Media landing video"></video>
+    </div>
+  </section>
+
+  <!-- 4 · Service detail sections -->
+  {services.map((s) => (
+    <section class="service-detail">
+      <div class="wrap">
+        <h2>{s.title}:<br />{s.detailHeading}</h2>
+        <div class="detail-grid">
+          <div>
+            <p class="mono">// INTEL_BRIEF</p>
+            {s.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <div>
+            <p class="mono">// SELECT_LOADOUT</p>
+            <div class="loadout">
+              {s.loadout.map((item) => <span class="pill">[ {item} ]</span>)}
+            </div>
+          </div>
+        </div>
+        <p class="mono module-foot">SERVICES_MODULE: CONSULTING_V2.4&nbsp;&nbsp;PIPELINE_STATUS: ACTIVE</p>
+      </div>
+    </section>
+  ))}
+
 
   <!-- 5 · Hosts -->
   <section id="hosts">
