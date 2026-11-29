@@ -5,6 +5,12 @@ Every deployed version stays in Cloudflare Workers' Deployments history
 open the deployment for the version below and choose Rollback. Nothing here
 is ever deleted — a new version never overwrites an old one.
 
+## v7 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `d96277e7c7b51116e46f393fafcfa4d2dc391a30`
+- Cloudflare deployment (version #7): `ce9068fa-3878-457f-a650-1463b4cdf488`
+- Podcast module moved to position 2 as Season One, Season 1 wrap text + links, Engaging Topics boxed.
+
 ## v6 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `e68cccd3736365378f4df727f6b61201289e3fab`
