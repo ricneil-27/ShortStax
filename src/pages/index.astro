@@ -79,19 +79,30 @@ const jsonLd = {
       </div>
 
       <p class="mono">// EPISODE_FEED — LATEST_TRANSMISSIONS</p>
-      <div class="ep-list">
-        {episodes.map((ep) => (
-          <EpisodeCard
-            slug={ep.id.replace(/\.md$/, "")}
-            order={ep.data.order}
-            title={ep.data.title}
-            guest={ep.data.guest}
-            duration={ep.data.duration}
-            youtubeId={ep.data.youtubeId}
-            description={ep.data.description}
-          />
+      <div class="ep-list" id="ep-list">
+        {episodes.map((ep, i) => (
+          <div class={i >= 8 ? "ep-extra" : undefined}>
+            <EpisodeCard
+              slug={ep.id.replace(/\.md$/, "")}
+              order={ep.data.order}
+              title={ep.data.title}
+              guest={ep.data.guest}
+              duration={ep.data.duration}
+              youtubeId={ep.data.youtubeId}
+            />
+          </div>
         ))}
       </div>
+      <button class="pill ep-toggle" id="ep-toggle" type="button" aria-expanded="false" aria-controls="ep-list">Show all 30 episodes</button>
+      <script>
+        const toggle = document.getElementById("ep-toggle");
+        const list = document.getElementById("ep-list");
+        toggle?.addEventListener("click", () => {
+          const expanded = list?.classList.toggle("expanded") ?? false;
+          toggle.setAttribute("aria-expanded", String(expanded));
+          toggle.textContent = expanded ? "Show fewer" : "Show all 30 episodes";
+        });
+      </script>
     </div>
   </section>
 
