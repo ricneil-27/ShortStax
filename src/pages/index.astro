@@ -64,7 +64,6 @@ const jsonLd = {
         <p>Season 1 of &ldquo;Everything&rsquo;s Fine, We&rsquo;re Shipping on Time&rdquo; is officially a wrap. Thank you to Gary and the 29 incredible industry veterans and leaders who sat down with us this season to share their stories, lessons, and candor &mdash; thank you for your time and trust. Who should we have on the mic for Season 2? Drop a name in the comments.</p>
         <div class="service-pills">
           <a class="pill" href="https://www.youtube.com/watch?v=6sQ-3XXV9ps" target="_blank" rel="noopener">Thank You to our Amazing Season 1 Guests!</a>
-          <a class="pill" href="https://lnkd.in/gNRJmxdi" target="_blank" rel="noopener">Read Gary&rsquo;s Season 1 wrap post</a>
         </div>
       </div>
       <p>Watch/Listen on your favorite service:</p>
@@ -87,18 +86,20 @@ const jsonLd = {
         </a>
       </div>
 
-      <div class="topics-block">
-        <p class="mono">// FEATURED_INTEL</p>
-        <h3>Engaging Topics</h3>
-        <ul>
-          {topics.map((t) => <li>{t}</li>)}
-        </ul>
-      </div>
+      <div class="season-row">
+        <div class="topics-block">
+          <p class="mono">// FEATURED_INTEL</p>
+          <h3>Engaging Topics</h3>
+          <ul>
+            {topics.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
 
-      <div class="season-summary">
-        <p class="mono">// SEASON_ONE — 30 EPISODES</p>
-        <p class="season-stat"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
-        <a class="pill" href="/episodes/">Browse all 30 episodes &rarr;</a>
+        <div class="season-summary">
+          <p class="mono">// SEASON_ONE — 30 EPISODES</p>
+          <p class="season-stat"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
+          <a class="pill" href="/episodes/">Browse all 30 episodes &rarr;</a>
+        </div>
       </div>
 
       <p class="mono">// FEATURED_TRANSMISSIONS</p>
