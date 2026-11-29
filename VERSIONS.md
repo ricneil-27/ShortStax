@@ -5,7 +5,13 @@ Every deployed version stays in Cloudflare Workers' Deployments history
 open the deployment for the version below and choose Rollback. Nothing here
 is ever deleted — a new version never overwrites an old one.
 
-## v7 — Nov 29, 2026 (current live version)
+## v8 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `4800d01515d00f60e3bea4def52c3c20f2240c76`
+- Cloudflare deployment (version #8): `c71cce71-0171-41e8-bcee-80d4c4978a05`
+- Compact episode rows (120px thumbnail, title, guest, duration; descriptions stay on episode pages) + show first 8 with "Show all 30 episodes" toggle.
+
+## v7 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `d96277e7c7b51116e46f393fafcfa4d2dc391a30`
 - Cloudflare deployment (version #7): `ce9068fa-3878-457f-a650-1463b4cdf488`
