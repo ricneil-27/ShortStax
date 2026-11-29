@@ -52,6 +52,7 @@ const jsonLd = {
           </div>
         ))}
       </div>
+      <video class="landing-video" src={images.landingVideo} autoplay muted loop playsinline aria-label="Short Stax Media landing video"></video>
     </div>
   </section>
 
@@ -166,23 +167,27 @@ const jsonLd = {
         </span>
         <div class="channel-pills">
           <a class="pill" href={`mailto:${site.email}`}>[ CHANNEL: EMAIL ] {site.email}</a>
-          <span class="pill">[ CHANNEL: LINKEDIN ] Connect with our team</span>
           <a class="pill" href={site.youtube} target="_blank" rel="noopener">[ CHANNEL: YOUTUBE ] Follow our updates</a>
-          <span class="pill">[ CHANNEL: DISCORD ] Join the Everything's Fine Discord Server!</span>
+          <a class="pill" href="https://www.linkedin.com/company/112199136/" target="_blank" rel="noopener">[ CHANNEL: LINKEDIN ] Connect with our team</a>
+          <span class="pill">[ CHANNEL: INSTAGRAM ]</span>
+          <span class="pill">[ CHANNEL: FACEBOOK ]</span>
+          <span class="pill">[ CHANNEL: REDDIT ]</span>
         </div>
       </div>
       <p class="mono module-foot">ALL_CHANNELS: OPEN&nbsp;&nbsp;//&nbsp;&nbsp;RESPONSE_TIME: RAPID</p>
     </div>
   </section>
 
-  <!-- 7 · Events Calendar + Past Engagements -->
+  <!-- 7 · Past Engagements (Events Calendar hidden for now — block kept below, commented out) -->
   <section id="events">
     <div class="wrap">
+      {/*
       <p class="mono">EVENT_MODULE: CALENDAR_SYNC_V2.0&nbsp;&nbsp;EVENTS_LOADED: ACTIVE</p>
       <h2>Events Calendar</h2>
       <p class="mono">// SCHEDULED_DEPLOYMENTS</p>
       <p><span class="pill">[ GDC 2026 ]</span></p>
       <p class="lede">{events.gdc}</p>
+      */}
       <p class="mono">// MISSION_ARCHIVE — COMPLETED_ENGAGEMENTS</p>
       <h2>Past Engagements</h2>
       <div class="engage-grid">

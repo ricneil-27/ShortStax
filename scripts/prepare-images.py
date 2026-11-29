@@ -29,6 +29,7 @@ from PIL import Image
 
 SRC = "/home/hatch/workspace/shortstax-website/pdf-assets"
 OUT = "/home/hatch/workspace/shortstax-website/site/src/data/images.ts"
+VIDEO_SRC = "/home/hatch/workspace/shortstax-website/media"
 
 # name -> (source file, max width, webp quality)
 MAP = {
@@ -54,6 +55,14 @@ MAP = {
     # logoS is the gradient S square alone, cropped out of the img-099 lockup
     # (S mark + wordmark) so the header matches the live site: S mark only.
     "logoS":    ("img-099.png", 400, 80, (240, 0, 656, 334)),
+}
+
+# name -> source file. Videos are embedded verbatim (no re-encode) as
+# data:video/mp4;base64 data URIs. Source: the Gamma landing-page video
+# (MP4, 1280x720, 1.8 MB). Do NOT use the 157 MB GIF version of the same
+# video: it exceeds Cloudflare's 25 MiB per-asset limit.
+VIDEOS = {
+    "landingVideo": "landing-video.mp4",
 }
 
 lines = [
@@ -82,6 +91,14 @@ for name, spec in MAP.items():
     total += len(b64)
     lines.append(f'  {name}: "data:image/webp;base64,{b64}",')
     print(f"{name:10s} {src} -> {im.size} {len(buf.getvalue())//1024}KB webp")
+# Videos: embed the file bytes verbatim, no re-encode.
+for name, src in VIDEOS.items():
+    with open(os.path.join(VIDEO_SRC, src), "rb") as f:
+        raw = f.read()
+    b64 = base64.b64encode(raw).decode()
+    total += len(b64)
+    lines.append(f'  {name}: "data:video/mp4;base64,{b64}",')
+    print(f"{name:10s} {src} -> {len(raw)//1024}KB mp4 (verbatim)")
 lines.append("} as const;")
 lines.append("")
 lines.append("export type ImageKey = keyof typeof images;")
