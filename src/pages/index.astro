@@ -6,6 +6,8 @@ import { images } from "../data/images";
 import { site, hosts, hero, services, events, pastEngagements, topics, podcastIntro } from "../data/site";
 
 const episodes = (await getCollection("episodes")).sort((a, b) => a.data.order - b.data.order);
+const featuredSlugs = ["jennifer-herman", "rob-martyn", "mark-day"];
+const featured = featuredSlugs.map((s) => episodes.find((ep) => ep.id.replace(/\.md$/, "") === s)).filter((ep) => ep !== undefined);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -33,6 +35,21 @@ const jsonLd = {
       <p class="mono center">DIAGNOSTIC_CONSOLE&nbsp;&nbsp;SYSTEM_TIME: [FUTURE_TIME]&nbsp;&nbsp;USER_NAME: STM_CONSULTANT</p>
     </div>
   </section>
+
+  <!-- Channel guide -->
+  <nav class="channel-guide" aria-label="Channel guide">
+    <div class="wrap">
+      <p class="mono">// CHANNEL_GUIDE — PICK_A_CHANNEL</p>
+      <div class="channel-list">
+        <a class="pill" href="#podcast"><span class="ch-num">CH 00</span> SEASON_ONE</a>
+        <a class="pill" href="#services"><span class="ch-num">CH 01</span> CONSULTING</a>
+        <a class="pill" href="#hosts"><span class="ch-num">CH 02</span> HOSTS</a>
+        <a class="pill" href="#contact"><span class="ch-num">CH 03</span> GET_IN_TOUCH</a>
+        <a class="pill" href="#events"><span class="ch-num">CH 04</span> PAST_ENGAGEMENTS</a>
+        <a class="pill" href="/episodes/"><span class="ch-num">CH 05</span> ALL_EPISODES</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 2 · Podcast — Season One -->
   <section id="podcast">
@@ -78,31 +95,25 @@ const jsonLd = {
         </ul>
       </div>
 
-      <p class="mono">// EPISODE_FEED — LATEST_TRANSMISSIONS</p>
-      <div class="ep-list" id="ep-list">
-        {episodes.map((ep, i) => (
-          <div class={i >= 8 ? "ep-extra" : undefined}>
-            <EpisodeCard
-              slug={ep.id.replace(/\.md$/, "")}
-              order={ep.data.order}
-              title={ep.data.title}
-              guest={ep.data.guest}
-              duration={ep.data.duration}
-              youtubeId={ep.data.youtubeId}
-            />
-          </div>
+      <div class="season-summary">
+        <p class="mono">// SEASON_ONE — 30 EPISODES</p>
+        <p class="season-stat"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
+        <a class="pill" href="/episodes/">Browse all 30 episodes &rarr;</a>
+      </div>
+
+      <p class="mono">// FEATURED_TRANSMISSIONS</p>
+      <div class="ep-list">
+        {featured.map((ep) => (
+          <EpisodeCard
+            slug={ep.id.replace(/\.md$/, "")}
+            order={ep.data.order}
+            title={ep.data.title}
+            guest={ep.data.guest}
+            duration={ep.data.duration}
+            youtubeId={ep.data.youtubeId}
+          />
         ))}
       </div>
-      <button class="pill ep-toggle" id="ep-toggle" type="button" aria-expanded="false" aria-controls="ep-list">Show all 30 episodes</button>
-      <script>
-        const toggle = document.getElementById("ep-toggle");
-        const list = document.getElementById("ep-list");
-        toggle?.addEventListener("click", () => {
-          const expanded = list?.classList.toggle("expanded") ?? false;
-          toggle.setAttribute("aria-expanded", String(expanded));
-          toggle.textContent = expanded ? "Show fewer" : "Show all 30 episodes";
-        });
-      </script>
     </div>
   </section>
 

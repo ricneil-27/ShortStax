@@ -1,0 +1,45 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import EpisodeCard from "../../components/EpisodeCard.astro";
+import { getCollection } from "astro:content";
+import { site } from "../../data/site";
+
+const episodes = (await getCollection("episodes")).sort((a, b) => a.data.order - b.data.order);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Everything's Fine, We're Shipping on Time — Season One episodes",
+  itemListElement: episodes.map((ep, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: `${site.url}/episodes/${ep.id.replace(/\.md$/, "")}/`,
+    name: ep.data.title,
+  })),
+};
+---
+
+<Layout
+  title={`All episodes — Season One — ${site.name}`}
+  description="All 30 Season One episodes of Everything's Fine, We're Shipping on Time, hosted by Ric Neil and Gary Gettys."
+  jsonLd={jsonLd}
+>
+  <div class="wrap episode-hero">
+    <a class="backlink" href="/">← Back home</a>
+    <p class="kicker">SEASON_ONE: COMPLETE &middot; EPISODES: 30</p>
+    <h1>All Season One episodes</h1>
+    <p class="meta">Everything&rsquo;s Fine, We&rsquo;re Shipping on Time &mdash; with Ric and Gary. 30 episodes, 29 guests, one season.</p>
+    <div class="ep-list">
+      {episodes.map((ep) => (
+        <EpisodeCard
+          slug={ep.id.replace(/\.md$/, "")}
+          order={ep.data.order}
+          title={ep.data.title}
+          guest={ep.data.guest}
+          duration={ep.data.duration}
+          youtubeId={ep.data.youtubeId}
+        />
+      ))}
+    </div>
+  </div>
+</Layout>

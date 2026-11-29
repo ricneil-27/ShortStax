@@ -5,6 +5,9 @@ Every deployed version stays in Cloudflare Workers' Deployments history
 open the deployment for the version below and choose Rollback. Nothing here
 is ever deleted — a new version never overwrites an old one.
 
+Note: version number v9 was skipped — Ric asked for the Melissinos-format
+build to be version 10.
+
 ## v8 — Nov 29, 2026 (current live version)
 
 - GitHub commit: `4800d01515d00f60e3bea4def52c3c20f2240c76`

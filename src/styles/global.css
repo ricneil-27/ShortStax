@@ -259,6 +259,19 @@ nav.main a:hover { background: var(--panel2); color: var(--yellow); }
 
 /* topics — boxed panel, Gamma style (mint border like the service cards) */
 .topics-block { margin: 32px 0 8px; background: rgba(21, 21, 48, 0.92); border: 1px solid var(--mint); border-radius: var(--radius); padding: 20px 24px; }
+
+/* Channel guide (Melissinos-style numbered section index, under the hero). */
+.channel-guide { padding: 24px 0 8px; }
+.channel-guide .mono { margin: 0 0 10px; }
+.channel-list { display: flex; gap: 10px; flex-wrap: wrap; }
+.channel-list .pill { border-color: var(--cyan); }
+.channel-list .ch-num { color: var(--green); }
+
+/* Season One summary block on home. */
+.season-summary { margin: 24px 0; background: rgba(21, 21, 48, 0.92); border: 1px solid var(--cyan); border-radius: var(--radius); padding: 20px 24px; }
+.season-summary .mono { margin: 0 0 8px; }
+.season-summary .season-stat { font-size: 1.25rem; margin: 0 0 16px; }
+.season-summary .season-stat strong { color: var(--yellow); font-size: 1.6rem; }
 .topics-block h3 { font-size: 1.25rem; margin: 0 0 8px; }
 .topics-block ul { margin: 0; padding-left: 20px; color: var(--muted); }
 .topics-block li { margin-bottom: 4px; }
