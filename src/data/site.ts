@@ -130,7 +130,7 @@ export const pastEngagements = [
   {
     title: "BEAMABLE with Jon Radoff",
     body: "Building the Future: Ric Neil on Games, GenAI… Ric Neil's career spans some of the most iconic studios in the industry — Electronic Arts, Konami, and more.",
-    image: null,
+    image: "beamable" as const,
     link: "https://www.youtube.com/watch?v=_mMnJNpQ_v4",
     linkLabel: "Watch the interview",
   },
@@ -144,7 +144,7 @@ export const pastEngagements = [
   {
     title: "Noctua Interactive",
     body: "Meet Noctua Interactive and their game-changer. See the origin story of Noctua Interactive, changing computer gaming production with all new players.",
-    image: null,
+    image: "noctua" as const,
     link: "https://www.noctuainteractive.com/",
     linkLabel: "Visit Noctua Interactive",
   },

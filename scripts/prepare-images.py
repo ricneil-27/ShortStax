@@ -47,6 +47,11 @@ MAP = {
     "logo":     ("img-099.png", 900, 80),
     "madden":   ("img-104.png", 800, 70),
     "bossrush": ("img-110.png", 800, 70),
+    # Web-sourced (Nov 29, 2026), NOT from the Gamma PDF:
+    # beamable = YouTube maxres thumbnail for Ric's Jon Radoff interview;
+    # noctua   = Noctua Interactive og:image (owl brand art, 750w variant).
+    "beamable": ("beamable.jpg", 800, 70),
+    "noctua":   ("noctua.png", 800, 70),
     "gdc":      ("img-103.png", 800, 80),
     "hostRic":  ("img-095.png", 600, 75),
     "hostGary": ("img-096.png", 600, 75),
