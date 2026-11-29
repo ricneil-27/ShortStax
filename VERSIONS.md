@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v8 — Nov 29, 2026 (current live version)
+## v10 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `6ac4eb2914a4fe6557cce4c07659d34063b32b58`
+- Cloudflare deployment (version #9): `9846e5d1-71bc-4001-afc5-7c5d399d7887`
+- Melissinos format: numbered channel-guide nav under the hero; Season One home module is now a compact summary (30 episodes, latest finale) + 3 featured episodes (Jennifer Herman finale, Rob Martyn, Mark Day); full list moved to a new /episodes/ page (all 30 compact rows, ItemList JSON-LD).
+
+## v8 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `4800d01515d00f60e3bea4def52c3c20f2240c76`
 - Cloudflare deployment (version #8): `c71cce71-0171-41e8-bcee-80d4c4978a05`
