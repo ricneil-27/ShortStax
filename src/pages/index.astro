@@ -174,7 +174,7 @@ const jsonLd = {
       <p class="mono">EXPERIENCE_TOTAL: 60+ YRS&nbsp;&nbsp;//&nbsp;&nbsp;TITLES_SHIPPED: AAA&nbsp;&nbsp;//&nbsp;&nbsp;AI_STATUS: PIONEERING</p>
       <div class="host-grid">
         {hosts.map((h) => (
-          <a class="host-link" href="mailto:info@shortstaxmedia.com">
+          <a class="host-link" href={h.link} target={h.link.startsWith("http") ? "_blank" : undefined} rel={h.link.startsWith("http") ? "noopener" : undefined}>
           <div class="host">
             <img src={images[h.photo]} alt={`Photo of ${h.name}`} loading="lazy" />
             <div class="host-body">

@@ -18,6 +18,7 @@ export interface Host {
   spec: string;
   bio: string;
   photo: "hostRic" | "hostGary" | "hostLexi";
+  link: string;
 }
 
 // Host copy as on the live site. Photo mapping is inferred from PDF
@@ -30,6 +31,7 @@ export const hosts: Host[] = [
     spec: "AAA_PRODUCTION",
     bio: "Industry luminary with 30+ years of AAA production excellence spanning Madden NFL, Amazon Games, and EA. Ric pioneered early AI implementations in sports gaming and now leads the charge in generative AI adoption for modern studios.",
     photo: "hostRic",
+    link: "https://www.linkedin.com/in/ricneil",
   },
   {
     name: "Gary Gettys",
@@ -38,6 +40,7 @@ export const hosts: Host[] = [
     spec: "CREATIVE_OPS",
     bio: "From CS & Testing, Product Marketing & Branding, to Production and Operations, Gary leverages cross-functional expertise to ensure successful worldwide launches. Also an avid AI music, art and video content creator.",
     photo: "hostGary",
+    link: "https://www.linkedin.com/in/gary-gettys-69365b4",
   },
   {
     name: "Lexi Aleksich",
@@ -46,6 +49,7 @@ export const hosts: Host[] = [
     spec: "OPERATIONS_AI",
     bio: "Talent manager and operations expert who leverages AI-powered systems to keep complex productions on track. Lexi ensures Short Stax Media practices what we preach, using intelligent automation for scheduling, communication, and resource optimization.",
     photo: "hostLexi",
+    link: "mailto:info@shortstaxmedia.com",
   },
 ];
 
