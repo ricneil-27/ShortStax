@@ -126,6 +126,7 @@ const jsonLd = {
       <p class="lede">{hero.sub}</p>
       <div class="cards">
         {services.map((s) => (
+          <a class="card-link" href="mailto:info@shortstaxmedia.com">
           <div class="card service-card">
             <img src={images[s.image]} alt="" loading="lazy" />
             <div class="card-body">
@@ -134,6 +135,7 @@ const jsonLd = {
               <p class="mono metric">{s.metric}</p>
             </div>
           </div>
+          </a>
         ))}
       </div>
       <video class="landing-video" src={images.landingVideo} autoplay muted loop playsinline aria-label="Short Stax Media landing video"></video>
@@ -153,7 +155,7 @@ const jsonLd = {
           <div>
             <p class="mono">// SELECT_LOADOUT</p>
             <div class="loadout">
-              {s.loadout.map((item) => <span class="pill">[ {item} ]</span>)}
+              {s.loadout.map((item) => <a class="pill" href="mailto:info@shortstaxmedia.com">[ {item} ]</a>)}
             </div>
           </div>
         </div>
@@ -172,6 +174,7 @@ const jsonLd = {
       <p class="mono">EXPERIENCE_TOTAL: 60+ YRS&nbsp;&nbsp;//&nbsp;&nbsp;TITLES_SHIPPED: AAA&nbsp;&nbsp;//&nbsp;&nbsp;AI_STATUS: PIONEERING</p>
       <div class="host-grid">
         {hosts.map((h) => (
+          <a class="host-link" href="mailto:info@shortstaxmedia.com">
           <div class="host">
             <img src={images[h.photo]} alt={`Photo of ${h.name}`} loading="lazy" />
             <div class="host-body">
@@ -181,6 +184,7 @@ const jsonLd = {
               <p>{h.bio}</p>
             </div>
           </div>
+          </a>
         ))}
       </div>
     </div>
@@ -195,9 +199,11 @@ const jsonLd = {
       <p class="lede">Ready to transform your dev team? Let's talk about how we can help.</p>
       <p class="mono">// SELECT_CHANNEL</p>
       <div class="contact-row">
+        <a class="envelope-link" href="mailto:info@shortstaxmedia.com" aria-label="Email info@shortstaxmedia.com">
         <span class="envelope" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#f2f2f8" stroke-width="1.8" /><path d="M3 6l9 7 9-7" fill="none" stroke="#f2f2f8" stroke-width="1.8" /></svg>
         </span>
+        </a>
         <div class="channel-pills">
           <a class="pill" href={`mailto:${site.email}`}>[ CHANNEL: EMAIL ] {site.email}</a>
           <a class="pill" href={site.youtube} target="_blank" rel="noopener">[ CHANNEL: YOUTUBE ] Follow our updates</a>
