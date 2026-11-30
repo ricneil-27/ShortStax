@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v13 — Nov 29, 2026 (current live version)
+## v14 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `b880f8d6a70b3ab654fd1eef681aa0c6c762acbb`
+- Cloudflare deployment (version #14): `a2c17a87-0d9c-4132-9748-45600dc05206`
+- Host cards now link to LinkedIn profiles: Ric Neil → linkedin.com/in/ricneil, Gary Gettys → linkedin.com/in/gary-gettys-69365b4 (both open in a new tab). Lexi Aleksich's card stays mailto:info@shortstaxmedia.com per Ric's decision (no LinkedIn URL on record). New `link` field on the Host type in src/data/site.ts; look, hover animation, and card content unchanged. Service cards, loadout pills, and envelope icon still mailto.
+
+## v13 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `2b7ae33717c0d0ea9dc34d14210aaf4d6492c08b`
 - Cloudflare deployment (version #13): `3c7ecd01-a4d9-4e42-84d9-a88a96597052`
