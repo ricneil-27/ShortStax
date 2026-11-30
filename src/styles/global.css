@@ -296,9 +296,6 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
 .wrap-block p:not(.mono) { color: var(--muted); margin: 0 0 16px; }
 .wrap-block .service-pills { margin-top: 4px; }
 
-/* landing video under Next-Gen Consulting */
-.landing-video { display: block; width: 100%; margin-top: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: #000; }
-
 /* hosts — tall left-aligned cards, rectangular photo top, teal outline */
 .host-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
 .host {
