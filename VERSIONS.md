@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v12 — Nov 29, 2026 (current live version)
+## v13 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `2b7ae33717c0d0ea9dc34d14210aaf4d6492c08b`
+- Cloudflare deployment (version #13): `3c7ecd01-a4d9-4e42-84d9-a88a96597052`
+- EFWSOT Smiley watermark bug: fixed bottom-left on every page (52px desktop / 40px mobile, 14px/12px offset, opacity 0.85, links to home). Smiley cropped square (flames + face) from EFWSOT_Smiley.jpg, embedded as 120px / 2KB WebP "smiley" key in images.ts. Note: the deploy ran twice with identical content (versions #12 and #13); #13 is the live one.
+
+## v12 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `5dd0b43a8369a4d6fca88c5fd3b87958c48e0d8b`
 - Cloudflare deployment (version #11): `84373f23-816a-4e7b-995f-38497467224c`
