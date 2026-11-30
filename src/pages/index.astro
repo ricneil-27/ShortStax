@@ -98,12 +98,11 @@ const jsonLd = {
         <div class="season-summary">
           <p class="mono">// SEASON_ONE — 30 EPISODES</p>
           <p class="season-stat"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
-          <a class="pill" href="/episodes/">Browse all 30 episodes &rarr;</a>
         </div>
       </div>
 
       <p class="mono">// FEATURED_TRANSMISSIONS</p>
-      <div class="ep-list">
+      <div class="featured-grid">
         {featured.map((ep) => (
           <EpisodeCard
             slug={ep.id.replace(/\.md$/, "")}
@@ -112,9 +111,11 @@ const jsonLd = {
             guest={ep.data.guest}
             duration={ep.data.duration}
             youtubeId={ep.data.youtubeId}
+            featured
           />
         ))}
       </div>
+      <a class="pill" href="/episodes/">Browse all 30 episodes &rarr;</a>
     </div>
   </section>
 

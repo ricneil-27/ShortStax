@@ -265,6 +265,41 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
   .ep-row h3 { font-size: 0.95rem; }
 }
 
+/* Featured episodes — graphic-first cards (home page only). */
+.featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.ep-card {
+  background: var(--slate);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* Same live-site rollover as the rows: card grows 3% with a soft overlay wash. */
+.ep-card:hover { transform: scale(1.03); box-shadow: inset 0 0 0 500px rgba(255, 255, 255, 0.05); }
+.ep-card-thumb { display: block; position: relative; aspect-ratio: 16 / 9; background: #000; }
+.ep-card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ep-card .dur {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  z-index: 1;
+}
+.ep-card-body { padding: 12px 14px 14px; }
+.ep-card .ep-num { margin: 0 0 2px; font-size: 0.75rem; color: var(--muted); }
+.ep-card h3 { margin: 0 0 2px; font-size: 1rem; line-height: 1.3; }
+.ep-card h3 a { color: var(--text); text-decoration: none; }
+.ep-card h3 a:hover { color: var(--yellow); }
+.ep-card .ep-meta { margin: 0; color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 720px) {
+  .featured-grid { grid-template-columns: 1fr; }
+}
+
 /* Season One row: compact topics box beside the season summary (stacks on mobile). */
 .season-row { display: grid; grid-template-columns: 2fr 3fr; gap: 20px; margin: 32px 0 8px; align-items: stretch; }
 .season-row .topics-block, .season-row .season-summary { margin: 0; }
@@ -388,9 +423,9 @@ footer.site .fine { color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
 /* Respect reduced-motion: no scale, wash, sliding bar, or smooth scroll. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ep-row, .service-card, .host, a.engage, .envelope, .brand img,
+  .ep-row, .ep-card, .service-card, .host, a.engage, .envelope, .brand img,
   .pill::after { transition: none; }
-  .ep-row:hover, .service-card:hover, .host:hover, a.engage:hover { transform: none; box-shadow: none; }
+  .ep-row:hover, .ep-card:hover, .service-card:hover, .host:hover, a.engage:hover { transform: none; box-shadow: none; }
   .pill:hover::after { transform: none; }
   .envelope:hover, .brand:hover img { transform: none; }
 }

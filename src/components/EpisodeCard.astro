@@ -6,14 +6,28 @@ interface Props {
   guest: string;
   duration: string;
   youtubeId: string;
+  featured?: boolean;
 }
 
-const { slug, order, title, guest, duration, youtubeId } = Astro.props;
+const { slug, order, title, guest, duration, youtubeId, featured = false } = Astro.props;
 const thumb = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 const fallback = `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
 const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
 ---
 
+{featured ? (
+<article class="ep-card">
+  <a class="ep-card-thumb" href={`/episodes/${slug}/`} aria-label={title}>
+    <img src={thumb} alt={`Thumbnail for ${title}`} loading="lazy" onerror={`this.onerror=null;this.src='${fallback}';`} />
+    <span class="dur">{duration}</span>
+  </a>
+  <div class="ep-card-body">
+    <p class="mono ep-num">EP {String(order).padStart(2, "0")}</p>
+    <h3><a href={`/episodes/${slug}/`}>{title}</a></h3>
+    <p class="mono ep-meta">{guest}</p>
+  </div>
+</article>
+) : (
 <article class="ep-row">
   <a class="ep-thumb" href={`/episodes/${slug}/`} aria-label={title}>
     <img src={thumb} alt={`Thumbnail for ${title}`} loading="lazy" onerror={`this.onerror=null;this.src='${fallback}';`} />
@@ -28,3 +42,4 @@ const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
     <svg viewBox="0 0 28 20" width="20" height="14" aria-hidden="true"><rect width="28" height="20" rx="4" fill="#ff0000" /><path d="M11 5.5v9l8-4.5z" fill="#fff" /></svg>
   </a>
 </article>
+)}
