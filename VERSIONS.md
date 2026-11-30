@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v16 — Nov 30, 2026 (current live version)
+## v17 — Nov 30, 2026 (current live version)
+
+- GitHub commit: `ab1ec1d71e351a95ea883feed846b25a2c380b87`
+- Cloudflare deployment (version #17): `9eb3c99603d8423083a779ab7bd6f2b4`
+- Channel-guide nav buttons are larger: `.channel-list .pill` now padding 14px 24px, font-size 1.05rem (was 9px 16px / 0.9rem), gap 12px, hover underline bar re-inset to match. Same six items, same order and hrefs, same cyan border and yellow hover. All other pills unchanged (Browse all 30 episodes, service pills, loadout pills still use the base pill sizing).
+
+## v16 — Nov 30, 2026 (previous live version)
 
 - GitHub commit: `dd477240278c0ccef921d5e6c5b9e830329b3e59`
 - Cloudflare deployment (version #16): `8f11eaa5-8ea7-4d9b-94d8-3baea494aac7`
