@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v15 — Nov 29, 2026 (current live version)
+## v16 — Nov 30, 2026 (current live version)
+
+- GitHub commit: `dd477240278c0ccef921d5e6c5b9e830329b3e59`
+- Cloudflare deployment (version #16): `8f11eaa5-8ea7-4d9b-94d8-3baea494aac7`
+- Featured episodes are now graphic-first cards: 16:9 YouTube thumbnail on top (hqdefault with maxresdefault fallback, object-fit cover — no distortion), EP number, title, guest, and duration below; three across on desktop, stacked on mobile. New `featured` prop on EpisodeCard — the /episodes/ list is untouched (still 30 compact rows). Same hover scale (1.03) + wash; reduced-motion respected. "Browse all 30 episodes" pill moved from the season summary to below the three featured cards.
+
+## v15 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `68cd4388d804976b984dd75970b7702434a3d906`
 - Cloudflare deployment (version #15): `d4adda64c4ba486487d373d05c0909c4`
