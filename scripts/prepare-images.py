@@ -53,6 +53,9 @@ MAP = {
     "beamable": ("beamable.jpg", 800, 70),
     "noctua":   ("noctua.png", 800, 70),
     "gdc":      ("img-103.png", 800, 80),
+    # EFWSOT Smiley broadcast bug (Nov 29, 2026): flaming smiley, source
+    # cropped square (flames + face) from EFWSOT_Smiley.jpg, 1408x768.
+    "smiley":   ("smiley.jpg", 120, 80),
     "hostRic":  ("img-095.png", 600, 75),
     "hostGary": ("img-096.png", 600, 75),
     "hostLexi": ("img-097.png", 600, 75),
