@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v11 — Nov 29, 2026 (current live version)
+## v12 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `5dd0b43a8369a4d6fca88c5fd3b87958c48e0d8b`
+- Cloudflare deployment (version #11): `84373f23-816a-4e7b-995f-38497467224c`
+- Dead rollovers now link to info@shortstaxmedia.com: the 3 service cards, all 9 loadout pills, the 3 host cards, and the envelope icon are mailto links (plain mailto, no subject). Look, hover animation, and content unchanged; working links untouched.
+
+## v11 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `5feb1c089625573536d7892eff45a0248702ffba`
 - Cloudflare deployment: `f973cda5a1e141858ab6240c07cb6e11`
