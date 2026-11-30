@@ -313,8 +313,9 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
 /* Channel guide (Melissinos-style numbered section index, under the hero). */
 .channel-guide { padding: 24px 0 8px; }
 .channel-guide .mono { margin: 0 0 10px; }
-.channel-list { display: flex; gap: 10px; flex-wrap: wrap; }
-.channel-list .pill { border-color: var(--cyan); }
+.channel-list { display: flex; gap: 12px; flex-wrap: wrap; }
+.channel-list .pill { border-color: var(--cyan); padding: 14px 24px; font-size: 1.05rem; }
+.channel-list .pill::after { left: 24px; right: 24px; bottom: 8px; }
 .channel-list .ch-num { color: var(--green); }
 
 /* Season One summary block on home. */
