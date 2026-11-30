@@ -38,14 +38,14 @@ body {
   background-size: cover;
   background-position: center top;
   background-attachment: fixed;
-  opacity: 0.14;
+  opacity: 0.35;
   pointer-events: none;
 }
 .page-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,24,0.35), rgba(10,10,24,0.75));
+  background: linear-gradient(180deg, rgba(10,10,24,0.15), rgba(10,10,24,0.45));
 }
 body > header.site, body > main, body > footer.site { position: relative; z-index: 1; }
 
@@ -60,11 +60,11 @@ img { max-width: 100%; display: block; }
 
 section { padding: 56px 0; }
 section h2 {
-  font-size: 2rem;
+  font-size: 3rem;
   line-height: 1.2;
   margin: 0 0 8px;
 }
-section h3 { font-size: 1.25rem; margin: 0 0 6px; }
+section h3 { font-size: 1.5rem; margin: 0 0 6px; }
 
 /* Green monospace "game-UI" labels used across the whole page. */
 .mono, .kicker {
@@ -77,8 +77,8 @@ section h3 { font-size: 1.25rem; margin: 0 0 6px; }
 }
 .mono.center { text-align: center; }
 .module-foot { margin-top: 28px; }
-.lede { color: var(--muted); max-width: 720px; margin: 0 0 24px; }
-.subhead { color: var(--muted); font-size: 1.15rem; margin: 0 0 16px; }
+.lede { color: var(--muted); max-width: 720px; margin: 0 0 24px; font-size: 1.125rem; }
+.subhead { color: var(--muted); font-size: 1.25rem; margin: 0 0 16px; }
 
 /* Black pill buttons with coloured outlines. */
 .pill {
@@ -126,7 +126,10 @@ a.pill:hover { color: var(--yellow); border-color: var(--yellow); }
 }
 .service-pills, .channel-pills, .loadout { display: flex; gap: 10px; flex-wrap: wrap; }
 .loadout { flex-direction: column; align-items: flex-start; }
-.loadout .pill { border-color: var(--cyan); }
+.loadout .pill { border-color: var(--cyan); min-width: 440px; min-height: 70px; font-size: 1.125rem; justify-content: center; padding: 18px 24px; }
+@media (max-width: 900px) {
+  .loadout .pill { min-width: 0; width: 100%; }
+}
 .service-pills .pill { border-color: var(--purple); }
 .channel-pills .pill { border-color: var(--line); }
 
@@ -148,7 +151,7 @@ header.site .wrap {
 .brand { display: flex; align-items: center; text-decoration: none; }
 .brand img { height: 36px; width: auto; border-radius: 8px; transition: transform 0.2s ease; }
 .brand:hover img { transform: scale(1.1); }
-nav.main { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+nav.main { margin: 0 auto; display: flex; gap: 4px; flex-wrap: wrap; }
 nav.main a {
   color: #b9b9cc;
   text-decoration: none;
@@ -159,20 +162,20 @@ nav.main a {
 }
 nav.main a:hover { background: var(--panel2); color: var(--yellow); }
 
-/* hero — centred black rounded card */
+/* hero — centred black rounded card, headline split around the video (live style) */
 .hero { padding: 72px 0 48px; }
 .hero-card {
-  max-width: 880px;
+  max-width: 1025px;
   margin: 0 auto;
   background: rgba(0, 0, 0, 0.88);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 40px 40px 28px;
+  padding: 40px 24px 28px;
   text-align: center;
 }
 .hero-card h1 {
   color: var(--yellow);
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-size: clamp(1.4rem, 3.5vw, 1.75rem);
   line-height: 1.25;
   margin: 0 0 28px;
   text-transform: uppercase;
@@ -180,19 +183,33 @@ nav.main a:hover { background: var(--panel2); color: var(--yellow); }
   font-stretch: condensed;
 }
 .hero-card h1 u { text-underline-offset: 4px; }
-.hero-card img { border-radius: 12px; width: 100%; }
+.hero-card video { border-radius: 12px; width: 100%; display: block; background: #000; }
+.hero-tagline {
+  color: var(--yellow);
+  font-size: clamp(1.4rem, 3.5vw, 1.75rem);
+  line-height: 1.25;
+  margin: 28px 0 0;
+  text-transform: uppercase;
+  font-family: "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  font-stretch: condensed;
+  font-weight: 700;
+}
+.hero-tagline u { text-underline-offset: 4px; }
 .hero .mono { margin-top: 18px; }
 
-/* service cards — photo top, mint border, mono metric */
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+/* service cards — one horizontal row, photo top, mint border, mono metric */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 900px) {
+  .cards { grid-template-columns: 1fr; }
+}
 .card {
   background: rgba(21, 21, 48, 0.92);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
 }
-.card h3 { margin: 0 0 4px; font-size: 1.25rem; }
-.card p { color: var(--muted); margin: 8px 0 0; }
+.card h3 { margin: 0 0 4px; font-size: 1.5rem; }
+.card p { color: var(--muted); margin: 8px 0 0; font-size: 1.125rem; }
 .service-card { padding: 0; overflow: hidden; border: 1px solid var(--mint); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .service-card:hover { transform: scale(1.03); box-shadow: inset 0 0 0 500px rgba(255, 255, 255, 0.05); }
 .service-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -211,12 +228,12 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
 /* service detail sections */
 .service-detail .detail-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 1fr 440px;
   gap: 32px;
   margin-top: 16px;
 }
-.service-detail .detail-grid p:not(.mono) { color: var(--muted); margin: 0 0 14px; max-width: 640px; }
-@media (max-width: 720px) {
+.service-detail .detail-grid p:not(.mono) { color: var(--muted); margin: 0 0 14px; max-width: 640px; font-size: 1.125rem; }
+@media (max-width: 900px) {
   .service-detail .detail-grid { grid-template-columns: 1fr; }
 }
 
@@ -249,10 +266,10 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
 }
 .ep-row .ep-panel { flex: 1; padding: 10px 14px; min-width: 0; }
 .ep-row .ep-num { margin: 0 0 2px; font-size: 0.75rem; color: var(--muted); }
-.ep-row h3 { margin: 0 0 2px; font-size: 1rem; line-height: 1.3; }
+.ep-row h3 { margin: 0 0 2px; font-size: 1.125rem; line-height: 1.3; }
 .ep-row h3 a { color: var(--text); text-decoration: none; }
 .ep-row h3 a:hover { color: var(--yellow); }
-.ep-row .ep-meta { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.ep-row .ep-meta { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .ep-row .yt-mark { flex: none; padding: 0 14px 0 0; line-height: 0; }
 .ep-row .yt-mark svg { display: block; }
 /* show-more: episodes 9–30 hidden until expanded */
@@ -265,8 +282,8 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
   .ep-row h3 { font-size: 0.95rem; }
 }
 
-/* Featured episodes — graphic-first cards (home page only). */
-.featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+/* Featured episodes — graphic-first cards (home page only, 4 across). */
+.featured-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
 .ep-card {
   background: var(--slate);
   border: 1px solid var(--line);
@@ -296,19 +313,37 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
 .ep-card h3 a { color: var(--text); text-decoration: none; }
 .ep-card h3 a:hover { color: var(--yellow); }
 .ep-card .ep-meta { margin: 0; color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 1000px) {
+  .featured-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 720px) {
   .featured-grid { grid-template-columns: 1fr; }
 }
 
-/* Season One row: compact topics box beside the season summary (stacks on mobile). */
-.season-row { display: grid; grid-template-columns: 2fr 3fr; gap: 20px; margin: 32px 0 8px; align-items: stretch; }
-.season-row .topics-block, .season-row .season-summary { margin: 0; }
-@media (max-width: 720px) {
-  .season-row { grid-template-columns: 1fr; }
-}
+/* Podcast title + subhead (live style: italic 48px heading, own 28px line). */
+.podcast-title { font-style: italic; }
+.podcast-subhead { font-size: 1.75rem; font-weight: 700; color: var(--text); }
 
-/* topics — boxed panel, Gamma style (mint border like the service cards) */
+/* Watch/Listen pills — WAY bigger, solid brand fills (live style). */
+.big-pills { margin: 0 0 8px; }
+.big-pills .pill { min-height: 64px; padding: 18px 28px; font-size: 1.25rem; gap: 12px; }
+.big-pills .pill::after { left: 28px; right: 28px; bottom: 10px; }
+.big-pills .pill-spotify { background: #1DB954; border-color: #1DB954; color: #111; }
+.big-pills .pill-youtube { background: #ff0000; border-color: #ff0000; color: #111; }
+.big-pills .pill-amazon { background: #1e6fb8; border-color: #1e6fb8; color: #111; }
+.big-pills .pill-apple { background: #ff5ca8; border-color: #ff5ca8; color: #111; }
+.big-pills .pill:hover { color: #111; }
+.big-pills .apple-note { width: 28px; height: 28px; font-size: 18px; background: #111; color: #fff; }
+
+/* Merged topics box — solid blue panel with the 30-episodes chip inside. */
 .topics-block { background: rgba(21, 21, 48, 0.92); border: 1px solid var(--mint); border-radius: var(--radius); padding: 14px 16px; }
+.merged-topics { background: #1d4ed8; border: 1px solid #1d4ed8; padding: 20px 24px; margin: 32px 0; color: #fff; }
+.merged-topics .mono { color: var(--yellow); }
+.merged-topics h3 { color: #fff; }
+.merged-topics ul { color: #e8ecff; }
+.season-chip { display: inline-block; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 10px; padding: 10px 16px; margin: 16px 0 0; font-size: 1rem; color: #fff; }
+.season-chip strong { color: var(--yellow); font-size: 1.25rem; }
+.season-chip a { color: #fff; }
 
 /* Channel guide (Melissinos-style numbered section index, under the hero). */
 .channel-guide { padding: 24px 0 8px; }
@@ -318,19 +353,9 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
 .channel-list .pill::after { left: 24px; right: 24px; bottom: 8px; }
 .channel-list .ch-num { color: var(--green); }
 
-/* Season One summary block on home. */
-.season-summary { margin: 24px 0; background: rgba(21, 21, 48, 0.92); border: 1px solid var(--cyan); border-radius: var(--radius); padding: 20px 24px; }
-.season-summary .mono { margin: 0 0 8px; }
-.season-summary .season-stat { font-size: 1.25rem; margin: 0 0 16px; }
-.season-summary .season-stat strong { color: var(--yellow); font-size: 1.6rem; }
-.topics-block h3 { font-size: 1.05rem; margin: 0 0 6px; }
-.topics-block ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.9rem; }
+.topics-block h3 { font-size: 1.25rem; margin: 0 0 6px; }
+.topics-block ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 1.05rem; }
 .topics-block li { margin-bottom: 2px; }
-
-/* season-one wrap callout — same panel, yellow border to mark the wrap */
-.wrap-block { margin: 0 0 24px; background: rgba(21, 21, 48, 0.92); border: 1px solid var(--yellow); border-radius: var(--radius); padding: 20px 24px; }
-.wrap-block p:not(.mono) { color: var(--muted); margin: 0 0 16px; }
-.wrap-block .service-pills { margin-top: 4px; }
 
 /* hosts — tall left-aligned cards, rectangular photo top, teal outline */
 .host-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
@@ -340,14 +365,15 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
   border-radius: var(--radius);
   overflow: hidden;
   text-align: left;
+  padding: 20px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .host:hover { transform: scale(1.03); box-shadow: inset 0 0 0 500px rgba(255, 255, 255, 0.05); }
-.host > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
-.host-body { padding: 20px 22px 22px; }
-.host h3 { margin: 0 0 6px; font-size: 1.3rem; }
+.host > img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 12px; }
+.host-body { padding: 16px 4px 4px; }
+.host h3 { margin: 0 0 6px; font-size: 2.25rem; }
 .host .class-line { margin: 0 0 12px; }
-.host p:not(.mono) { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.host p:not(.mono) { color: var(--muted); font-size: 1.125rem; margin: 0; }
 
 /* contact — dusk pixel-city background */
 .contact-section { position: relative; overflow: hidden; }
@@ -356,13 +382,13 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.4;
+  opacity: 0.55;
 }
 .contact-section .bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,24,0.45), rgba(10,10,24,0.85));
+  background: linear-gradient(180deg, rgba(10,10,24,0.25), rgba(10,10,24,0.65));
 }
 .contact-section .wrap { position: relative; }
 .contact-row { display: flex; gap: 20px; align-items: flex-start; margin-top: 16px; }
@@ -381,7 +407,10 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
 .envelope:hover { transform: scale(1.1); }
 
 /* events */
-.engage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
+.engage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+@media (max-width: 720px) {
+  .engage-grid { grid-template-columns: 1fr; }
+}
 .engage { background: rgba(21, 21, 48, 0.92); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 a.engage { display: block; color: inherit; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
 a.engage:hover, a.engage:focus-visible { border-color: var(--accent); transform: scale(1.03); box-shadow: inset 0 0 0 500px rgba(255, 255, 255, 0.05); }

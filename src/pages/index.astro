@@ -29,10 +29,11 @@ const jsonLd = {
   <section class="hero">
     <div class="wrap">
       <div class="hero-card">
-        <h1>The future of development isn't<br />humans <u>or</u> AI&hellip;<br />it's humans <u>amplified</u> by AI</h1>
-        <img src={images.hero} alt="Pixel-art control room: the Short Stax Media team shipping games" loading="eager" />
+        <h1>The future of development isn't<br />humans <u>or</u> AI&hellip;</h1>
+        <video src="/brand-spot.mp4" poster={images.hero} autoplay muted loop playsinline preload="metadata" aria-label="Short Stax Media brand spot"></video>
+        <p class="hero-tagline">it's humans <u>amplified</u> by AI</p>
       </div>
-      <p class="mono center">DIAGNOSTIC_CONSOLE&nbsp;&nbsp;SYSTEM_TIME: [FUTURE_TIME]&nbsp;&nbsp;USER_NAME: STM_CONSULTANT</p>
+      <p class="mono">DIAGNOSTIC_CONSOLE&nbsp;&nbsp;SYSTEM_TIME: [FUTURE_TIME]&nbsp;&nbsp;USER_NAME: STM_CONSULTANT</p>
     </div>
   </section>
 
@@ -55,54 +56,50 @@ const jsonLd = {
   <section id="podcast">
     <div class="wrap">
       <p class="mono">MEDIA_MODULE: UPLINK_V3.0&nbsp;&nbsp;SIGNAL: ACQUIRED</p>
-      <p class="mono">SEASON_ONE: COMPLETE&nbsp;&nbsp;//&nbsp;&nbsp;EPISODES: 30</p>
-      <h2>Everything's Fine, We're Shipping on Time</h2>
-      <p class="subhead">Season One — with Ric and Gary</p>
+      <h2 class="podcast-title">Everything's Fine, We're Shipping on Time — Podcast</h2>
+      <p class="subhead podcast-subhead">Season One — with Ric and Gary</p>
       <p class="lede">{podcastIntro}</p>
-      <div class="wrap-block">
-        <p class="mono">// SEASON_ONE_WRAP</p>
-        <p>Season 1 of &ldquo;Everything&rsquo;s Fine, We&rsquo;re Shipping on Time&rdquo; is officially a wrap. Thank you to Gary and the 29 incredible industry veterans and leaders who sat down with us this season to share their stories, lessons, and candor &mdash; thank you for your time and trust. Who should we have on the mic for Season 2? Drop a name in the comments.</p>
-        <div class="service-pills">
-          <a class="pill" href="https://www.youtube.com/watch?v=6sQ-3XXV9ps" target="_blank" rel="noopener">Thank You to our Amazing Season 1 Guests!</a>
-        </div>
-      </div>
       <p>Watch/Listen on your favorite service:</p>
-      <div class="service-pills">
-        <a class="pill" href={site.spotify} target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954" /><path d="M6.5 9.8c3.8-1.1 7.6-.9 10.4.7M7 13.2c3.2-.9 6.4-.7 9.2.6M7.5 16.3c2.7-.7 5.3-.5 7.6.6" stroke="#111" stroke-width="1.7" fill="none" stroke-linecap="round" /></svg>
+      <div class="service-pills big-pills">
+        <a class="pill pill-spotify" href={site.spotify} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#111" /><path d="M6.5 9.8c3.8-1.1 7.6-.9 10.4.7M7 13.2c3.2-.9 6.4-.7 9.2.6M7.5 16.3c2.7-.7 5.3-.5 7.6.6" stroke="#1DB954" stroke-width="1.7" fill="none" stroke-linecap="round" /></svg>
           Spotify
         </a>
-        <a class="pill" href={site.youtube} target="_blank" rel="noopener">
-          <svg viewBox="0 0 28 20" width="21" height="15" aria-hidden="true"><rect width="28" height="20" rx="4" fill="#ff0000" /><path d="M11 5.5v9l8-4.5z" fill="#fff" /></svg>
+        <a class="pill pill-youtube" href={site.youtube} target="_blank" rel="noopener">
+          <svg viewBox="0 0 28 20" width="32" height="23" aria-hidden="true"><rect width="28" height="20" rx="4" fill="#111" /><path d="M11 5.5v9l8-4.5z" fill="#fff" /></svg>
           YouTube
         </a>
-        <a class="pill" href={site.amazon} target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 14" width="18" height="11" aria-hidden="true"><path d="M2 3 Q12 13 22 3" stroke="#ff9900" stroke-width="2" fill="none" /><path d="M20 2.5l3.5.8-2.4 2.4z" fill="#ff9900" /></svg>
+        <a class="pill pill-amazon" href={site.amazon} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 14" width="28" height="17" aria-hidden="true"><path d="M2 3 Q12 13 22 3" stroke="#ff9900" stroke-width="2" fill="none" /><path d="M20 2.5l3.5.8-2.4 2.4z" fill="#ff9900" /></svg>
           Amazon
         </a>
-        <a class="pill" href={site.apple} target="_blank" rel="noopener">
+        <a class="pill pill-apple" href={site.apple} target="_blank" rel="noopener">
           <span class="apple-note" aria-hidden="true">♪</span>
           Apple
         </a>
       </div>
 
-      <div class="season-row">
-        <div class="topics-block">
-          <p class="mono">// FEATURED_INTEL</p>
-          <h3>Engaging Topics</h3>
-          <ul>
-            {topics.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
-
-        <div class="season-summary">
-          <p class="mono">// SEASON_ONE — 30 EPISODES</p>
-          <p class="season-stat"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
-        </div>
+      <div class="topics-block merged-topics">
+        <p class="mono">// FEATURED_INTEL</p>
+        <h3>Engaging Topics</h3>
+        <ul>
+          {topics.map((t) => <li>{t}</li>)}
+        </ul>
+        <p class="season-chip"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
       </div>
 
       <p class="mono">// FEATURED_TRANSMISSIONS</p>
       <div class="featured-grid">
+        <article class="ep-card">
+          <a class="ep-card-thumb" href="https://www.youtube.com/watch?v=6sQ-3XXV9ps" target="_blank" rel="noopener" aria-label="Thank You to Our Amazing Guests">
+            <img src="https://i.ytimg.com/vi/6sQ-3XXV9ps/hqdefault.jpg" alt="Thumbnail for Thank You to Our Amazing Guests" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/6sQ-3XXV9ps/maxresdefault.jpg';" />
+          </a>
+          <div class="ep-card-body">
+            <p class="mono ep-num">SEASON 1 &middot; THANK YOU</p>
+            <h3><a href="https://www.youtube.com/watch?v=6sQ-3XXV9ps" target="_blank" rel="noopener">Thank You to Our Amazing Guests</a></h3>
+            <p class="mono ep-meta">Season 1 Guests</p>
+          </div>
+        </article>
         {featured.map((ep) => (
           <EpisodeCard
             slug={ep.id.replace(/\.md$/, "")}
@@ -199,11 +196,6 @@ const jsonLd = {
       <p class="lede">Ready to transform your dev team? Let's talk about how we can help.</p>
       <p class="mono">// SELECT_CHANNEL</p>
       <div class="contact-row">
-        <a class="envelope-link" href="mailto:info@shortstaxmedia.com" aria-label="Email info@shortstaxmedia.com">
-        <span class="envelope" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#f2f2f8" stroke-width="1.8" /><path d="M3 6l9 7 9-7" fill="none" stroke="#f2f2f8" stroke-width="1.8" /></svg>
-        </span>
-        </a>
         <div class="channel-pills">
           <a class="pill" href={`mailto:${site.email}`}>[ CHANNEL: EMAIL ] {site.email}</a>
           <a class="pill" href={site.youtube} target="_blank" rel="noopener">[ CHANNEL: YOUTUBE ] Follow our updates</a>

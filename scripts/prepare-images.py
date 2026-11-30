@@ -33,9 +33,10 @@ OUT = "/home/hatch/workspace/shortstax-website/site/src/data/images.ts"
 # name -> (source file, max width, webp quality)
 MAP = {
     "hero":     ("img-001.png", 1200, 68),
-    # heroBg is the same control-room art at lower resolution, used only as
-    # the fixed page background (inlined on every page, so keep it small).
-    "heroBg":   ("img-001.png", 800, 55),
+    # heroBg is a SEPARATE pixel-art scene (robot/tech, img-000) from the
+    # hero control-room art — the live site's page background is its own
+    # scene, not the hero image reused (V18 fix for the doubled/ghost bg).
+    "heroBg":   ("img-000.png", 800, 55),
     "ai":       ("img-003.png", 1200, 68),
     "process":  ("img-004.png", 1200, 68),
     "culture":  ("img-005.png", 1200, 68),
