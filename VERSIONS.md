@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v14 — Nov 29, 2026 (current live version)
+## v15 — Nov 29, 2026 (current live version)
+
+- GitHub commit: `68cd4388d804976b984dd75970b7702434a3d906`
+- Cloudflare deployment (version #15): `d4adda64c4ba486487d373d05c0909c4`
+- Looping autoplay video removed from the home page Services intro (Ric: repetitive and ugly). The `<video class="landing-video">` element, the embedded `landingVideo` base64 asset, the video handling in scripts/prepare-images.py, and the `.landing-video` CSS rule are all gone — home page is 1,499,844 bytes, 2,441,958 bytes smaller than v14. Source MP4 kept at ~/workspace/shortstax-website/media/landing-video.mp4 in case Ric wants it back. The three service-card photo tops stay.
+
+## v14 — Nov 29, 2026 (previous live version)
 
 - GitHub commit: `b880f8d6a70b3ab654fd1eef681aa0c6c762acbb`
 - Cloudflare deployment (version #14): `a2c17a87-0d9c-4132-9748-45600dc05206`
