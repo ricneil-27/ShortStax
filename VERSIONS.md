@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v21 — Dec 4, 2026 (current live version)
+## v22 — Dec 4, 2026 (current live version)
+
+- GitHub commit: `3cf3de8605d6149131cefeb34c8e5e345c7c122f`
+- Cloudflare deployment (version #22): `a9c80866fdb34ae59d7d3c9b6da51f83`
+- Animated Smiley bug (Ric: animate the fire so it constantly plays on every screen). The static v13 watermark is now an animated WebP with flickering fire hair (104×104, 59 frames, infinite loop, 64 KB; face stays still, flames move), embedded verbatim as the `smiley` key in `src/data/images.ts` — `scripts/prepare-images.py` gained a VERBATIM path so the animated file (`media/smiley-fire-104.webp`, the source of truth) is embedded byte-for-byte with no PIL re-encode to flatten it. The old static frame is kept as `smileyStatic` (byte-identical to the v13–v21 payload) and shown instead under `prefers-reduced-motion: reduce` via a two-img CSS toggle in the existing reduced-motion block. Bug placement, sizes (52px/40px), opacity, hover, home link, and aria-label unchanged; nothing else on any page changed. Verified live: served home + episode pages carry the animated payload byte-identical to the asset, served CSS carries the reduced-motion toggle, 30-episodes line / button row / centered header intact. Rollback: v21 deployment `97603bce25154926a0a987c3f05ee3dd`.
+
+## v21 — Dec 4, 2026 (previous live version)
 
 - GitHub commit: `de4f3863c4e2512a0ff84057f320d004dc38309d`
 - Cloudflare deployment (version #21): `97603bce25154926a0a987c3f05ee3dd`
