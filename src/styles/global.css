@@ -346,20 +346,22 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
   .big-pills .pill::after { left: 16px; right: 16px; bottom: 8px; }
 }
 
-/* Engaging Topics — spread chips, no box (V19). */
-.topics-chips-block { margin: 28px 0 4px; text-align: center; }
-.topics-chips-block .mono { color: var(--yellow); margin: 0 0 4px; }
-.topics-label { font-size: 1.15rem; margin: 0 0 14px; color: var(--text); }
-.topics-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
-.topic-chip { flex: 1 1 200px; display: flex; align-items: center; justify-content: center; text-align: center; background: rgba(21, 21, 48, 0.92); border: 1px solid var(--mint); border-radius: 999px; padding: 10px 18px; font-size: 0.95rem; line-height: 1.35; color: var(--muted); }
-.topic-chip:first-child { flex-basis: 100%; }
+/* Engaging Topics — single centered panel, clean list (V20). */
+.topics-panel { max-width: 880px; margin: 28px auto 4px; text-align: center; background: rgba(21, 21, 48, 0.92); border: 1px solid var(--mint); border-radius: var(--radius); padding: 28px; }
+.topics-panel .mono { color: var(--yellow); margin: 0 0 4px; }
+.topics-label { font-size: 1.15rem; margin: 0 0 18px; color: var(--text); }
+.topics-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+.topics-list li { font-size: 1rem; line-height: 1.4; color: var(--muted); padding: 8px 4px; }
+.topics-list li::before { content: "▸ "; color: var(--mint); }
+.topics-list li:first-child { grid-column: 1 / -1; }
+.topics-season { border-top: 1px solid var(--line); margin: 18px 0 0; padding-top: 16px; font-size: 0.95rem; color: var(--text); }
+.topics-season strong { color: var(--yellow); font-size: 1.05rem; }
+.topics-season a { color: var(--cyan); }
 @media (max-width: 720px) {
-  .topic-chip { flex-basis: 45%; padding: 8px 12px; }
-  .topic-chip:first-child { flex-basis: 100%; }
+  .topics-panel { padding: 20px; }
+  .topics-list { grid-template-columns: 1fr; gap: 4px; }
+  .topics-list li:first-child { grid-column: auto; }
 }
-.season-chip { display: inline-block; border: 1px solid var(--mint); border-radius: 999px; padding: 6px 14px; margin: 14px 0 0; font-size: 0.9rem; color: var(--text); }
-.season-chip strong { color: var(--yellow); font-size: 1.05rem; }
-.season-chip a { color: var(--cyan); }
 
 /* Channel guide (Melissinos-style numbered section index, under the hero). */
 .channel-guide { padding: 24px 0 8px; }
