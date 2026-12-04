@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v20 — Dec 4, 2026 (current live version)
+## v21 — Dec 4, 2026 (current live version)
+
+- GitHub commit: `de4f3863c4e2512a0ff84057f320d004dc38309d`
+- Cloudflare deployment (version #21): `97603bce25154926a0a987c3f05ee3dd`
+- Engaging Topics removed entirely (Ric reviewed v20 live: "that box looks silly now" — take it out, keep just the 30-episodes line). The "// FEATURED_INTEL" kicker, the "Engaging Topics" heading, and all five topic items are gone, along with their CSS (no dead styles). What remains in that spot: the centered "30 episodes · latest: the Season 1 finale with Jennifer Herman" line (Jennifer Herman still linked), directly under the Watch/Listen button row and above the featured cards. Everything else from v19/v20 unchanged: centered module header + description (65ch), full-width equal-width Spotify/YouTube/Amazon/Apple button row (2x2 on mobile), featured cards, Browse pill. Rollback: v20 deployment `a14c8f5d97df41a7904303401d42d646`.
+
+## v20 — Dec 4, 2026 (previous live version)
 
 - GitHub commit: `34b50111731c3d4029e20d70fe645c9162d51795`
 - Cloudflare deployment (version #20): `a14c8f5d97df41a7904303401d42d646`
