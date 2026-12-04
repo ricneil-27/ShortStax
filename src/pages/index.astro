@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import EpisodeCard from "../components/EpisodeCard.astro";
 import { getCollection } from "astro:content";
 import { images } from "../data/images";
-import { site, hosts, hero, services, events, pastEngagements, topics, podcastIntro } from "../data/site";
+import { site, hosts, hero, services, events, pastEngagements, podcastIntro } from "../data/site";
 
 const episodes = (await getCollection("episodes")).sort((a, b) => a.data.order - b.data.order);
 const featuredSlugs = ["jennifer-herman", "rob-martyn", "mark-day"];
@@ -81,14 +81,7 @@ const jsonLd = {
         </a>
       </div>
 
-      <div class="topics-panel">
-        <p class="mono">// FEATURED_INTEL</p>
-        <h3 class="topics-label">Engaging Topics</h3>
-        <ul class="topics-list">
-          {topics.map((t) => <li>{t}</li>)}
-        </ul>
-        <p class="topics-season"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
-      </div>
+      <p class="season-line"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
 
       <p class="mono">// FEATURED_TRANSMISSIONS</p>
       <div class="featured-grid">

@@ -346,22 +346,10 @@ a.envelope-link { display: inline-flex; text-decoration: none; }
   .big-pills .pill::after { left: 16px; right: 16px; bottom: 8px; }
 }
 
-/* Engaging Topics — single centered panel, clean list (V20). */
-.topics-panel { max-width: 880px; margin: 28px auto 4px; text-align: center; background: rgba(21, 21, 48, 0.92); border: 1px solid var(--mint); border-radius: var(--radius); padding: 28px; }
-.topics-panel .mono { color: var(--yellow); margin: 0 0 4px; }
-.topics-label { font-size: 1.15rem; margin: 0 0 18px; color: var(--text); }
-.topics-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; }
-.topics-list li { font-size: 1rem; line-height: 1.4; color: var(--muted); padding: 8px 4px; }
-.topics-list li::before { content: "▸ "; color: var(--mint); }
-.topics-list li:first-child { grid-column: 1 / -1; }
-.topics-season { border-top: 1px solid var(--line); margin: 18px 0 0; padding-top: 16px; font-size: 0.95rem; color: var(--text); }
-.topics-season strong { color: var(--yellow); font-size: 1.05rem; }
-.topics-season a { color: var(--cyan); }
-@media (max-width: 720px) {
-  .topics-panel { padding: 20px; }
-  .topics-list { grid-template-columns: 1fr; gap: 4px; }
-  .topics-list li:first-child { grid-column: auto; }
-}
+/* Season stat line — centered, no box (V21). */
+.season-line { text-align: center; margin: 22px 0 4px; font-size: 0.95rem; color: var(--text); }
+.season-line strong { color: var(--yellow); font-size: 1.05rem; }
+.season-line a { color: var(--cyan); }
 
 /* Channel guide (Melissinos-style numbered section index, under the hero). */
 .channel-guide { padding: 24px 0 8px; }
