@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v19 — Dec 4, 2026 (current live version)
+## v20 — Dec 4, 2026 (current live version)
+
+- GitHub commit: `34b50111731c3d4029e20d70fe645c9162d51795`
+- Cloudflare deployment (version #20): `a14c8f5d97df41a7904303401d42d646`
+- Engaging Topics back in ONE box (Ric reviewed v19 live: likes the centered formatting, but the five separate chips "looked a little wonky" — one box, keep the centering, not the old big solid-blue look). The chips are replaced by a single centered panel (max-width 880px, dark translucent panel background, subtle mint border, 28px padding / 20px mobile). Inside, centered: "// FEATURED_INTEL" kicker, "Engaging Topics" heading, then the five topics as a clean list with small mint ▸ markers and no individual boxes — desktop two-column (the long AAA-titles topic spans both columns as its own first row, the other four split 2+2), mobile (≤720px) a single centered column. The "30 episodes · latest: the Season 1 finale with Jennifer Herman" line now sits inside the panel at the bottom under a subtle top divider, Jennifer Herman still linked. Everything else from v19 unchanged: centered module header + description (65ch), full-width equal-width Spotify/YouTube/Amazon/Apple button row (2x2 on mobile), featured cards, Browse pill. Rollback: v19 deployment `7fee3410c61d4c74aa1e4e8455724a28`.
+
+## v19 — Dec 4, 2026 (previous live version)
 
 - GitHub commit: `eb86138a0b79a15cd36617b287d6bff665a020e4`
 - Cloudflare deployment (version #19): `7fee3410c61d4c74aa1e4e8455724a28`
