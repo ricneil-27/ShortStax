@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v18 — Nov 30, 2026 (current live version)
+## v19 — Dec 4, 2026 (current live version)
+
+- GitHub commit: `eb86138a0b79a15cd36617b287d6bff665a020e4`
+- Cloudflare deployment (version #19): `7fee3410c61d4c74aa1e4e8455724a28`
+- Podcast module spread out (Ric: the blue box was "big and blue", everything left-justified and wonky). Engaging Topics: the solid-blue box is gone — the five topics are now mint-bordered chips spread across the module width (the long AAA-titles topic gets its own full-width first row, the other four share a row; mobile wraps 2-per-row). Watch/Listen buttons (Spotify, YouTube, Amazon, Apple) are now a full-width row of four equal-width buttons (2x2 grid on mobile), same solid brand fills and logos. Module header (kicker, heading, subhead) and the podcast description are centered (description capped at 65ch). Same content throughout: all five topic texts verbatim, "// FEATURED_INTEL" kicker, 30-episodes line with Jennifer Herman linked. Featured episode cards and the Browse pill unchanged from V18. Rollback: v18 deployment `f696f97ba7cd4c8c87be1427b52ceab4`.
+
+## v18 — Nov 30, 2026 (previous live version)
 
 - GitHub commit: `f469c7695a96bdf616c1d815d7a1fc24054dfaf1`
 - Cloudflare deployment (version #18): `f696f97ba7cd4c8c87be1427b52ceab4`
