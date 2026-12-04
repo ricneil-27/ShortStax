@@ -55,11 +55,13 @@ const jsonLd = {
   <!-- 2 · Podcast — Season One -->
   <section id="podcast">
     <div class="wrap">
-      <p class="mono">MEDIA_MODULE: UPLINK_V3.0&nbsp;&nbsp;SIGNAL: ACQUIRED</p>
-      <h2 class="podcast-title">Everything's Fine, We're Shipping on Time — Podcast</h2>
-      <p class="subhead podcast-subhead">Season One — with Ric and Gary</p>
-      <p class="lede">{podcastIntro}</p>
-      <p>Watch/Listen on your favorite service:</p>
+      <div class="podcast-head">
+        <p class="mono">MEDIA_MODULE: UPLINK_V3.0&nbsp;&nbsp;SIGNAL: ACQUIRED</p>
+        <h2 class="podcast-title">Everything's Fine, We're Shipping on Time — Podcast</h2>
+        <p class="subhead podcast-subhead">Season One — with Ric and Gary</p>
+      </div>
+      <p class="lede podcast-lede">{podcastIntro}</p>
+      <p class="watch-label">Watch/Listen on your favorite service:</p>
       <div class="service-pills big-pills">
         <a class="pill pill-spotify" href={site.spotify} target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#111" /><path d="M6.5 9.8c3.8-1.1 7.6-.9 10.4.7M7 13.2c3.2-.9 6.4-.7 9.2.6M7.5 16.3c2.7-.7 5.3-.5 7.6.6" stroke="#1DB954" stroke-width="1.7" fill="none" stroke-linecap="round" /></svg>
@@ -79,11 +81,11 @@ const jsonLd = {
         </a>
       </div>
 
-      <div class="topics-block merged-topics">
+      <div class="topics-chips-block">
         <p class="mono">// FEATURED_INTEL</p>
-        <h3>Engaging Topics</h3>
-        <ul>
-          {topics.map((t) => <li>{t}</li>)}
+        <h3 class="topics-label">Engaging Topics</h3>
+        <ul class="topics-chips">
+          {topics.map((t) => <li class="topic-chip">{t}</li>)}
         </ul>
         <p class="season-chip"><strong>30</strong> episodes &middot; latest: the Season 1 finale with <a href="/episodes/jennifer-herman/">Jennifer Herman</a></p>
       </div>
