@@ -53,9 +53,13 @@ MAP = {
     "beamable": ("beamable.jpg", 800, 70),
     "noctua":   ("noctua.png", 800, 70),
     "gdc":      ("img-103.png", 800, 80),
-    # EFWSOT Smiley broadcast bug (Nov 29, 2026): flaming smiley, source
-    # cropped square (flames + face) from EFWSOT_Smiley.jpg, 1408x768.
-    "smiley":   ("smiley.jpg", 120, 80),
+    # EFWSOT Smiley broadcast bug: flaming smiley. smiley = ANIMATED WebP
+    # (flickering fire hair, V22) embedded verbatim via VERBATIM below —
+    # a PIL re-encode would flatten it to one frame. smileyStatic = the
+    # original static crop (flames + face from EFWSOT_Smiley.jpg,
+    # 1408x768), shown only under prefers-reduced-motion.
+    "smiley":   ("smiley-fire-104.webp", 104, 0),
+    "smileyStatic": ("smiley.jpg", 120, 80),
     "hostRic":  ("img-095.png", 600, 75),
     "hostGary": ("img-096.png", 600, 75),
     "hostLexi": ("img-097.png", 600, 75),
@@ -63,6 +67,14 @@ MAP = {
     # logoS is the gradient S square alone, cropped out of the img-099 lockup
     # (S mark + wordmark) so the header matches the live site: S mark only.
     "logoS":    ("img-099.png", 400, 80, (240, 0, 656, 334)),
+}
+
+# Verbatim embeds: files embedded byte-for-byte with NO re-encode, read
+# from MEDIA instead of SRC. The animated file is the source of truth;
+# regenerate it outside this script, then re-run to pick up new bytes.
+MEDIA = "/home/hatch/workspace/shortstax-website/media"
+VERBATIM = {
+    "smiley": "smiley-fire-104.webp",  # animated WebP, 104x104, 59 frames, loop
 }
 
 lines = [
@@ -78,6 +90,13 @@ lines = [
 ]
 total = 0
 for name, spec in MAP.items():
+    if name in VERBATIM:
+        raw = open(os.path.join(MEDIA, VERBATIM[name]), "rb").read()
+        b64 = base64.b64encode(raw).decode()
+        total += len(b64)
+        lines.append(f'  {name}: "data:image/webp;base64,{b64}",')
+        print(f"{name:10s} {VERBATIM[name]} -> verbatim {len(raw)//1024}KB webp")
+        continue
     src, maxw, q = spec[0], spec[1], spec[2]
     crop = spec[3] if len(spec) > 3 else None
     im = Image.open(os.path.join(SRC, src)).convert("RGB")
