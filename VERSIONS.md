@@ -8,7 +8,13 @@ is ever deleted — a new version never overwrites an old one.
 Note: version number v9 was skipped — Ric asked for the Melissinos-format
 build to be version 10.
 
-## v22 — Dec 4, 2026 (current live version)
+## v23 — Dec 4, 2026 (current live version)
+
+- GitHub commit: `4c7ec0c9386a547bd23a9b6c0c437d37c9d07add`
+- Cloudflare deployment (version #23): `356124b5d9904e92b7f3dd665ae06826`
+- Podcast kicker back to the left (Ric reviewed v21 live: the centered mono kicker looked off against the other sections' left-justified kickers). The "MEDIA_MODULE: UPLINK_V3.0 SIGNAL: ACQUIRED" line moved out of the centered `.podcast-head` block to sit at the section's left edge as a direct `.wrap` child — the same position pattern as "// FEATURED_TRANSMISSIONS" and the other section kickers — and now carries the "// " prefix: "// MEDIA_MODULE: UPLINK_V3.0 SIGNAL: ACQUIRED". Everything Ric liked stays centered exactly as v21/v22: heading, subhead, the "30 years of AAA wisdom" description, watch label, season line, button row, featured cards. No CSS change (`.mono` defaults left outside `.podcast-head`); the animated Smiley bug from v22 untouched. Verified live: served markup has the prefixed kicker before/outside `.podcast-head`, served CSS keeps `.podcast-head`/`.podcast-lede`/`.watch-label` centered, animated bug payload still byte-identical. Rollback: v22 deployment `a9c80866fdb34ae59d7d3c9b6da51f83`.
+
+## v22 — Dec 4, 2026 (previous live version)
 
 - GitHub commit: `3cf3de8605d6149131cefeb34c8e5e345c7c122f`
 - Cloudflare deployment (version #22): `a9c80866fdb34ae59d7d3c9b6da51f83`
